@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A beginner-friendly, interactive UML tutorial covering sequence, class, and package diagrams.">
+<title>UML Diagram Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="UML Masterclass home"><span class="brand-mark">U</span><span>UML <b>Masterclass</b></span></a>
+  <div class="top-actions"><span class="course-tag">SOFTWARE MODELING</span><button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-intro"><span class="eyebrow">LEARNING PATH</span><h2>Diagram library</h2><p>Build a visual vocabulary for software design.</p></div>
+  <nav id="diagramNav" aria-label="Diagram navigation">
+    <button class="diagram-link active" data-diagram="sequence"><span class="nav-icon">↔</span><span><b>Sequence Diagram</b><small>Behavior · interactions</small></span></button>
+    <button class="diagram-link" data-diagram="class"><span class="nav-icon">▦</span><span><b>Class Diagram</b><small>Structure · relationships</small></span></button>
+    <button class="diagram-link" data-diagram="package"><span class="nav-icon">▣</span><span><b>Package Diagram</b><small>Architecture · modules</small></span></button>
+  </nav>
+  <div class="sidebar-progress"><div class="progress-row"><span>Course progress</span><b id="progressLabel">0%</b></div><div class="progress-track"><span id="progressBar"></span></div><small>Mark a lesson complete as you learn.</small></div>
+  <div class="side-bottom"><span class="tiny-dot"></span> Three diagrams · Beginner to advanced</div>
+</aside>
+<main id="main">
+  <div class="hero">
+    <div class="hero-copy"><span class="eyebrow">THE SOFTWARE DESIGN TOOLKIT</span><h1>UML Diagram<br><em>Masterclass</em></h1><p>Learn to describe software systems with clear models—first the ideas, then the notation, then realistic designs.</p><div class="hero-pills"><span>✦ Beginner friendly</span><span>⌘ Interactive diagrams</span><span>✓ Practical examples</span></div></div>
+    <div class="hero-art" aria-hidden="true"><div class="art-card card-one"><span>«class»</span><b>Order</b><hr><small>+ placeOrder()</small></div><div class="art-card card-two"><span>Actor</span><b>Customer</b></div><div class="art-card card-three"><span>package</span><b>Payment</b></div><div class="art-line"></div></div>
+  </div>
+  <div class="welcome-note"><b>How to use this course</b><span>Choose a diagram on the left. Within each lesson, use <strong>Theory</strong>, <strong>Diagram lab</strong>, and <strong>Real-world</strong> tabs. Use the source button to copy a diagram definition.</span></div>
+  <section id="lesson" class="lesson">
+    <div class="lesson-heading"><div><span class="eyebrow" id="lessonEyebrow">DIAGRAM 01 · BEHAVIOR</span><h2 id="lessonTitle">Sequence Diagram</h2><p id="lessonIntro"></p></div><div class="lesson-number" id="lessonNumber">01</div></div>
+    <div class="tabs" role="tablist" aria-label="Lesson sections"><button class="tab active" data-section="theory" role="tab">01 <span>Theory</span></button><button class="tab" data-section="diagram" role="tab">02 <span>Diagram lab</span></button><button class="tab" data-section="real" role="tab">03 <span>Real-world</span></button></div>
+    <div id="sectionContent" class="section-content"></div>
+    <div class="lesson-footer"><button id="markComplete" class="complete-btn">✓ Mark lesson complete</button><div class="lesson-switch"><button id="prevLesson">← Previous</button><button id="nextLesson">Next lesson →</button></div></div>
+  </section>
+  <section class="references" id="references"><span class="eyebrow">FURTHER READING</span><h2>References & standards</h2><p>Primary notation reference is the OMG UML 2.5.1 specification. The uploaded lecture slides are used as the starting point and supplemented here.</p>
+  <ul>
+    <li><a href="https://www.omg.org/spec/UML/2.5.1/PDF" target="_blank" rel="noopener">OMG — Unified Modeling Language, Version 2.5.1 (formal specification)</a></li>
+    <li><a href="https://www.omg.org/spec/UML/2.5.1/About-UML" target="_blank" rel="noopener">OMG — UML 2.5.1 specification landing page and machine-readable files</a></li>
+    <li><a href="https://www.uml-diagrams.org/sequence-diagrams.html" target="_blank" rel="noopener">UML Diagrams — Sequence diagram reference</a></li>
+    <li><a href="https://www.uml-diagrams.org/class-diagrams-overview.html" target="_blank" rel="noopener">UML Diagrams — Class diagram overview</a></li>
+    <li><a href="https://www.uml-diagrams.org/package-diagrams-reference.html" target="_blank" rel="noopener">UML Diagrams — Package diagram notation reference</a></li>
+    <li><a href="https://mermaid.js.org/syntax/sequenceDiagram.html" target="_blank" rel="noopener">Mermaid — Sequence diagram syntax (renderer documentation)</a></li>
+    <li><a href="https://mermaid.js.org/syntax/classDiagram.html" target="_blank" rel="noopener">Mermaid — Class diagram syntax (renderer documentation)</a></li>
+  </ul>
+  <div class="source-note"><b>PDF source:</b> <i>Software Modeling – UML</i>, 48-slide lecture deck. Relevant topics include class compartments, associations and multiplicity (slides 10–14), aggregation and composition (15–18), generalization and interfaces (19–20), sequence interactions and alternatives/loops (21–27), and package dependencies (7–8). The slides cite Lethbridge & Laganière, <i>Object-Oriented Software Engineering: Practical Software Development using UML and Java</i> (2005).</div>
+  </section>
+  <footer>UML Diagram Masterclass · Static learning site · Works on GitHub Pages</footer>
+</main>
+</div>
+<script src="script.js"></script>
+</body></html>
