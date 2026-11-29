@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML Diagram Masterclass</title>
+<meta name="description" content="Learn UML sequence diagrams, class diagrams and package diagrams through theory, visual diagrams and real-world examples.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-diagram="none">
+<a href="#main" class="skip" style="position:absolute;left:-999px" onfocus="this.style.left='8px';this.style.top='8px';this.style.zIndex=99;this.style.background='#fff';this.style.padding='8px'">Skip to content</a>
+
+<header class="site-header">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+  <div class="brand">
+    <h1>UML Diagram Masterclass</h1>
+    <p>Learn UML Through Theory, Visual Diagrams, and Real-World Examples.</p>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <nav>
+    <div class="progress-box">
+      <label for="progressBar" id="progressText">0 of 9 lessons completed</label>
+      <progress id="progressBar" value="0" max="9"></progress>
+      <button type="button" class="reset-progress" id="resetProgress">Reset progress</button>
+    </div>
+    <h2>Course</h2>
+    <div><a class="side-link" data-lesson="home" href="#home">Start here</a></div>
+
+    <h2>Diagrams</h2>
+    <div class="grp">
+      <div class="grp-title"><span class="dot sequence"></span>Sequence Diagram</div>
+      <div class="sub">
+        <div><a class="side-link" data-lesson="sequence-theory" href="#sequence-theory">Theory<span class="check">✓</span></a></div>
+        <div><a class="side-link" data-lesson="sequence-diagram" href="#sequence-diagram">Diagram<span class="check">✓</span></a></div>
+        <div><a class="side-link" data-lesson="sequence-example" href="#sequence-example">Real-World Example<span class="check">✓</span></a></div>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="grp-title"><span class="dot class"></span>Class Diagram</div>
+      <div class="sub">
+        <div><a class="side-link" data-lesson="class-theory" href="#class-theory">Theory<span class="check">✓</span></a></div>
+        <div><a class="side-link" data-lesson="class-diagram" href="#class-diagram">Diagram<span class="check">✓</span></a></div>
+        <div><a class="side-link" data-lesson="class-example" href="#class-example">Real-World Example<span class="check">✓</span></a></div>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="grp-title"><span class="dot package"></span>Package Diagram</div>
+      <div class="sub">
+        <div><a class="side-link" data-lesson="package-theory" href="#package-theory">Theory<span class="check">✓</span></a></div>
+        <div><a class="side-link" data-lesson="package-diagram" href="#package-diagram">Diagram<span class="check">✓</span></a></div>
+        <div><a class="side-link" data-lesson="package-example" href="#package-example">Real-World Example<span class="check">✓</span></a></div>
+      </div>
+    </div>
+    <h2>More</h2>
+    <div><a class="side-link" data-lesson="references" href="#references">References &amp; further reading</a></div>
+  </nav>
+</aside>
+
+<main id="main">
+<div class="content">
+  <div class="tabs primary" id="tabsPrimary" role="tablist" aria-label="UML diagram type" hidden>
+    <button type="button" role="tab" data-diagram="sequence" style="--tab-c:var(--seq)"><span class="dot sequence"></span>Sequence Diagram</button>
+    <button type="button" role="tab" data-diagram="class" style="--tab-c:var(--cls)"><span class="dot class"></span>Class Diagram</button>
+    <button type="button" role="tab" data-diagram="package" style="--tab-c:var(--pkg)"><span class="dot package"></span>Package Diagram</button>
+  </div>
+  <div class="tabs secondary" id="tabsSecondary" role="tablist" aria-label="Lesson section" hidden>
+    <button type="button" role="tab" data-section="theory">Theory</button>
+    <button type="button" role="tab" data-section="diagram">Diagram</button>
+    <button type="button" role="tab" data-section="example">Real-World Example</button>
+  </div>
+  <div class="crumb" id="crumb" aria-live="polite"></div>
+
+<!-- ===================== HOME ===================== -->
+<section class="panel" id="home" hidden>
+  <h2>Welcome to the UML Diagram Masterclass</h2>
+  <p class="lead">This course teaches three of the most widely used UML diagrams from scratch: <strong>Sequence Diagrams</strong>, <strong>Class Diagrams</strong> and <strong>Package Diagrams</strong>. Each one has the same three lessons: <em>Theory</em> (what and why), <em>Diagram</em> (three examples from simple to advanced) and <em>Real-World Example</em> (how professionals use it).</p>
+  <div class="hero-cards">
+    <a href="#sequence-theory" data-goto="sequence-theory" style="--c:var(--seq)"><strong>Sequence Diagram</strong>How objects talk to each other over time. Messages, lifelines, activations, alt / opt / loop / par.</a>
+    <a href="#class-theory" data-goto="class-theory" style="--c:var(--cls)"><strong>Class Diagram</strong>The static structure of a system: classes, attributes, operations and the relationships between them.</a>
+    <a href="#package-theory" data-goto="package-theory" style="--c:var(--pkg)"><strong>Package Diagram</strong>How a large system is organised into packages and layers, and how they depend on each other.</a>
+  </div>
+  <h3>What is UML?</h3>
+  <div class="box def"><p><span class="tag">Definition</span>The <strong>Unified Modeling Language (UML)</strong> is a standardised, mostly graphical language for describing the structure and behaviour of software. It is maintained by the Object Management Group (OMG); the current version is UML 2.5.1. UML is a <em>notation</em>, not a method or a programming language: it gives everybody the same pictures and symbols, so a team can discuss a design without reading code.</p></div>
+  <p>UML diagrams fall into two families. <strong>Structure diagrams</strong> show what exists (class, package, component, deployment diagrams). <strong>Behaviour diagrams</strong> show what happens (use case, activity, state machine, and the interaction diagrams such as the sequence diagram). In this course:</p>
+  <ul>
+    <li>The <strong>class diagram</strong> and <strong>package diagram</strong> are <em>structure</em> diagrams.</li>
+    <li>The <strong>sequence diagram</strong> is an <em>interaction</em> (behaviour) diagram.</li>
+  </ul>
+  <p>The three diagrams complement each other, and your course slides already hint at this: a class diagram <em>"does not tell us how the class objects collaborate to realise a particular functionality"</em>, so a sequence diagram is drawn on top of it; and when the number of classes grows, a package diagram groups them into manageable units.</p>
+  <h3>How this course uses your PDF</h3>
+  <p>Your slides (based on Lethbridge &amp; Laganière, <em>Object-Oriented Software Engineering</em>, 2005) were used as the primary reference. Every idea in them appears in the lessons: classes and operation syntax, associations, multiplicity, labelling and roles, reflexive associations, directionality, aggregation and composition (with the Java snippets), generalisation sets, interfaces, the CourseSection registration sequence diagrams (basic, <code>opt</code>, <code>alt</code>, <code>loop</code>), and the package dependency example. Look for the boxes marked <span class="pill">From your slides</span>.</p>
+  <p>The slides are short, so the lessons add what they omit (message types, activation bars, create/destroy, <code>par</code>/<code>break</code>/<code>critical</code>, visibility, abstract classes, enumerations, package import / access / merge, layered architecture, and so on). Where a slide simplifies something, the lesson says so; those spots are marked <span class="pill">Precision note</span>. The slides also contain use case, state and activity diagrams; these are outside the three diagrams requested, so they are not covered here.</p>
+  <h3>How to use this site</h3>
+  <ul>
+    <li>Use the <strong>top tabs</strong> to switch diagram type and the <strong>pill buttons</strong> to switch between Theory, Diagram and Real-World Example. The sidebar shows the same structure plus your progress.</li>
+    <li>Every diagram has <strong>zoom</strong>, <strong>Copy source</strong>, <strong>Download SVG / PNG</strong> and a collapsible <strong>source code</strong> panel. Large diagrams scroll sideways.</li>
+    <li>Hover (or keyboard-focus) <span class="tip" tabindex="0" data-tip="Dotted-underlined words show a short explanation like this one.">dotted-underlined terms</span> for quick definitions. Open the <em>expandable</em> boxes for deeper detail.</li>
+    <li>Press <strong>Mark lesson as complete</strong> at the bottom of a lesson; progress is saved in your browser.</li>
+  </ul>
+  <h3>Colour legend used in the lessons</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A precise statement of what something is.</p></div>
+  <div class="box why"><p><span class="tag">Why it matters</span>The reason the concept exists.</p></div>
+  <div class="box ex"><p><span class="tag">Example</span>A small concrete illustration.</p></div>
+  <div class="box note"><p><span class="tag">Note</span>Extra context, tips and precision notes.</p></div>
+  <div class="box warn"><p><span class="tag">Watch out</span>A common mistake or an important rule.</p></div>
+  <p><strong>A note on the diagrams:</strong> sequence and class diagrams are drawn with <a href="https://mermaid.js.org" target="_blank" rel="noopener">Mermaid</a>; package diagrams (which Mermaid cannot draw) are drawn with custom SVG. Mermaid follows UML closely but not perfectly (for example, it does not underline participant names). Whenever that matters the lesson tells you.</p>
+</section>
+<!-- ===================== SEQUENCE THEORY ===================== -->
+<section class="panel" id="sequence-theory" data-diagram="sequence" data-section="theory" hidden>
+  <h2>Sequence Diagram: Theory</h2>
+  <p class="lead">A sequence diagram answers one question: <em>"In what order do the parts of the system send messages to each other to get a job done?"</em></p>
+  <nav class="toc" aria-label="Contents"><strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sq-what">What, why and where</a></li>
+      <li><a href="#sq-structure">Basic structure</a></li>
+      <li><a href="#sq-actors">Actors and participants</a></li>
+      <li><a href="#sq-lifeline">Lifelines</a></li>
+      <li><a href="#sq-activation">Activation bars</a></li>
+      <li><a href="#sq-messages">Messages and their types</a></li>
+      <li><a href="#sq-createdestroy">Create and destroy</a></li>
+      <li><a href="#sq-fragments">Combined fragments</a></li>
+      <li><a href="#sq-time">Time ordering</a></li>
+      <li><a href="#sq-symbols">Symbol cheat sheet</a></li>
+      <li><a href="#sq-read">How to read one</a></li>
+      <li><a href="#sq-create">How to create one</a></li>
+      <li><a href="#sq-mistakes">Mistakes and best practices</a></li>
+    </ol>
+  </nav>
+
+  <h3 id="sq-what">1. What is a sequence diagram, why and where?</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A <strong>sequence diagram</strong> is a UML <em>interaction diagram</em> that shows how a set of participants (people, objects, components or systems) exchange messages, <strong>in time order</strong>, to carry out one scenario.</p></div>
+  <div class="box why"><p><span class="tag">Why it matters</span>A class diagram shows the parts but not the teamwork. Your slides make the same point: a class diagram "does not tell us how the class objects collaborate to realise a particular functionality / use case". A sequence diagram fills that gap, and often reveals missing operations or wrong responsibilities <em>before</em> any code is written.</p></div>
+  <p><strong>Where it is used in software engineering:</strong></p>
+  <ul>
+    <li><strong>Requirements:</strong> turning a use case's flow of events into a concrete interaction between the user and the system.</li>
+    <li><strong>Design:</strong> deciding which object calls which operation, and checking the design against the class diagram.</li>
+    <li><strong>Documentation:</strong> explaining protocols such as login, payments or REST calls to new team members.</li>
+    <li><strong>Debugging and review:</strong> comparing the intended message flow with what a trace of the running system really does.</li>
+    <li><strong>Integration:</strong> agreeing on the exact order of calls between teams or between your system and a third party.</li>
+  </ul>
+  <div class="box note"><p><span class="tag">Analogy</span>Think of a screenplay: the cast is across the top, time flows down the page, and each arrow is a line one character says to another.</p></div>
+
+  <h3 id="sq-structure">2. Basic structure</h3>
+  <p>Participants are laid out <strong>left to right</strong> across the top. A dashed vertical line (the lifeline) drops from each one. <strong>Time flows downward.</strong> Arrows between lifelines are messages; thin rectangles on a lifeline show when that participant is busy.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Anatomy of a sequence diagram"><script type="text/plain" class="src">
+sequenceDiagram
+actor Student
+participant UI as :RegistrationForm
+participant S as :Server
+Student->>UI: submit()
+activate UI
+UI->>S: register(data)
+activate S
+S-->>UI: confirmation
+deactivate S
+UI-->>Student: showMessage()
+deactivate UI
+</script></figure>
+  <div class="explain"><h5>Reading the figure</h5><ul>
+    <li><strong>Student</strong> (stick figure) is an actor; <strong>:RegistrationForm</strong> and <strong>:Server</strong> are participants (boxes).</li>
+    <li>The dashed vertical lines are lifelines; the narrow blue rectangles are activation bars.</li>
+    <li>Solid arrows with filled heads are calls; dashed arrows are replies. Message 1 happens before message 2, and so on downwards.</li>
+    <li>The label <code>:Server</code> uses UML's <code>name : Type</code> pattern with the name left out, meaning "some instance of Server". UML underlines such names; Mermaid does not.</li>
+  </ul></div>
+
+  <h3 id="sq-actors">3. Actors and participants</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> A <strong>participant</strong> (UML: <em>lifeline head</em>) is anything that takes part in the interaction: an object, a class instance, a component or a whole system. An <strong><span class="tip" tabindex="0" data-tip="An actor is a role played by something outside the system: a person, a device or another system.">actor</span></strong> is a participant that lives <em>outside</em> the system you are modelling (a user, an external system, a timer).</p>
+    <p><span class="lbl">Why it matters.</span> It makes the system boundary explicit: messages from an actor are the inputs the system must handle.</p>
+    <p><span class="lbl">Notation.</span> An actor is a stick figure; other participants are rectangles labelled <code>objectName : ClassName</code>, or just <code>:ClassName</code> for an anonymous instance, e.g. <code>aStudent: Student</code> (as in your slides).</p>
+    <p><span class="lbl">Example.</span> In a login, the <em>User</em> is the actor, while <em>LoginPage</em>, <em>AuthService</em> and <em>UserDatabase</em> are participants.</p>
+  </div>
+
+  <h3 id="sq-lifeline">4. Lifelines</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> A <strong>lifeline</strong> represents the existence of one participant over time.</p>
+    <p><span class="lbl">Why it matters.</span> Messages attach to lifelines, so the vertical position of an arrow on it tells you <em>when</em> something happens to that participant. A lifeline that starts lower than the others means the participant was created mid-scenario; one that stops early means it was destroyed.</p>
+    <p><span class="lbl">Notation.</span> A vertical dashed line below the participant box.</p>
+    <p><span class="lbl">Example.</span> In your slides' registration diagram, the <code>:Registration</code> box sits <em>lower</em> than the others because it is created during <code>requestToRegister()</code>.</p>
+  </div>
+
+  <h3 id="sq-activation">5. Activation bars (execution specifications)</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> An <strong>activation bar</strong> (UML: <em>execution specification</em>) is a thin rectangle on a lifeline showing the period during which the participant is executing an operation (or waiting for a call it made to return).</p>
+    <p><span class="lbl">Why it matters.</span> It shows who is "in control" and how calls nest. Your slides call it "the method execution".</p>
+    <p><span class="lbl">Notation.</span> A narrow rectangle drawn on the lifeline from the arriving call to the return. Bars stack slightly offset when an object calls itself.</p>
+    <p><span class="lbl">Example.</span> In the anatomy figure, <code>:Server</code> is active only between <code>register(data)</code> and its reply.</p>
+  </div>
+
+  <h3 id="sq-messages">6. Messages and message types</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A <strong>message</strong> is a communication from one lifeline to another (or itself): usually the call of an operation, a signal, or a return value. Its label is usually <code>operation(arguments)</code>, optionally <code>result := operation(arguments)</code>.</p></div>
+  <figure class="diagram" data-kind="mermaid" data-title="Synchronous, return, asynchronous and self messages"><script type="text/plain" class="src">
+sequenceDiagram
+participant A as :Client
+participant B as :Server
+A->>B: 1. synchronous call (waits)
+B-->>A: 2. return message
+A-)B: 3. asynchronous message (does not wait)
+B->>B: 4. self-message
+</script></figure>
+  <div class="explain"><h5>The four message kinds in the figure</h5><ul>
+    <li><strong>Synchronous message</strong> (solid line, <em>filled</em> arrowhead): the sender <em>waits</em> until the receiver finishes. It is the ordinary method call. <span class="lbl">Why:</span> most object-oriented code is synchronous, so this is the default you will draw.</li>
+    <li><strong>Return (reply) message</strong> (<em>dashed</em> line, open arrowhead): the result going back to the caller. It is often omitted when obvious, but include it when the returned value matters (as <code>hasPrerequisite :=</code> in your slides).</li>
+    <li><strong>Asynchronous message</strong> (solid line, <em>open</em> arrowhead): the sender continues immediately without waiting. <span class="lbl">Why:</span> it models events, queues, threads, e-mails and webhooks.</li>
+    <li><strong>Self-message</strong> (arrow looping back to the same lifeline): a participant calls one of its own operations, e.g. <code>validate()</code>. The activation bar nests on itself.</li>
+  </ul></div>
+  <div class="box note"><p><span class="tag">Precision note</span>UML also defines <em>lost</em> and <em>found</em> messages (the sender or receiver is unknown, drawn with a small filled circle). They are rare; this course focuses on the common kinds. In Mermaid, <code>-&gt;&gt;</code> = synchronous, <code>--&gt;&gt;</code> = return, <code>-)</code> = asynchronous.</p></div>
+
+  <h3 id="sq-createdestroy">7. Create and destroy messages</h3>
+  <figure class="diagram" data-kind="mermaid" data-title="Create and destroy messages"><script type="text/plain" class="src">
+sequenceDiagram
+participant C as :OrderController
+create participant O as :Order
+C--)O: «create»
+C->>O: addItem(item)
+destroy O
+C-xO: «destroy»
+</script></figure>
+  <div class="explain"><h5>Explanation</h5>
+    <p><strong>Create.</strong> The dashed arrow with the keyword «create» ends on the <em>head of the new participant</em>, which is drawn lower than the others (compare <code>:Registration</code> in your slides). <span class="lbl">Why:</span> it shows that the object did not exist before this moment.</p>
+    <p><strong>Destroy.</strong> A message ending in a large <strong>X</strong> at the end of the lifeline; nothing can be sent to that participant afterwards. <span class="lbl">Why:</span> it shows when an object's life ends (explicit deletion, or cancellation). In garbage-collected languages you often omit it.</p>
+    <p class="pdf-ref"><b>From your slides:</b> <code>:CourseSection</code> sends a dashed <em>create</em> arrow to <code>:Registration</code> during <code>requestToRegister()</code>.</p>
+  </div>
+
+  <h3 id="sq-fragments">8. Combined fragments: branching, repeating, parallelism</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A <strong>combined fragment</strong> is a rectangle drawn around part of the interaction. A small pentagon in its top-left corner names the <strong>interaction operator</strong> (<code>alt</code>, <code>opt</code>, <code>loop</code>…), which says how the enclosed messages run. It is divided into one or more <strong>operands</strong> (separated by dashed lines), each guarded by a condition in square brackets.</p></div>
+  <div class="box why"><p><span class="tag">Why it matters</span>A plain sequence diagram shows a single straight-line scenario. Real behaviour has choices, repetition and concurrency; fragments let you show them without drawing dozens of diagrams.</p></div>
+  <table>
+    <tr><th>Operator</th><th>Meaning</th><th>Operands</th><th>Programming analogy</th></tr>
+    <tr><td><code>alt</code></td><td>Alternatives: exactly one operand whose guard is true runs. <code>[else]</code> covers the rest.</td><td>2 or more</td><td>if / else if / else</td></tr>
+    <tr><td><code>opt</code></td><td>Optional: runs only if the guard is true; otherwise nothing happens.</td><td>exactly 1</td><td>if (no else)</td></tr>
+    <tr><td><code>loop</code></td><td>Repeats while the guard holds, or between min and max iterations (<code>loop(1,5)</code>).</td><td>exactly 1</td><td>while / for</td></tr>
+    <tr><td><code>break</code></td><td>If the guard is true, the break operand runs <em>instead of</em> the rest of the enclosing fragment, which is then abandoned.</td><td>exactly 1</td><td>break / early return / exception</td></tr>
+    <tr><td><code>par</code></td><td>Operands run in parallel; their messages may interleave in any order.</td><td>2 or more</td><td>threads</td></tr>
+    <tr><td><code>critical</code></td><td>A critical region: its messages must not be interleaved with other messages on the same lifelines.</td><td>1</td><td>synchronized block / mutex</td></tr>
+  </table>
+  <div class="box note"><p><span class="tag">Precision note</span>UML defines more operators (<code>seq</code>, <code>strict</code>, <code>neg</code>, <code>ignore</code>, <code>consider</code>, <code>assert</code>) and <code>ref</code> for reusing another diagram. They are advanced and not needed for everyday modelling. Mermaid's <code>option</code> keyword inside <code>critical</code> separates the "what to do if the critical region fails" operand.</p></div>
+
+  <h4>8.1 <code>alt</code> and <code>opt</code>, and guards</h4>
+  <figure class="diagram" data-kind="mermaid" data-title="alt and opt fragments"><script type="text/plain" class="src">
+sequenceDiagram
+participant U as :User
+participant S as :ATM
+U->>S: withdraw(amount)
+alt balance >= amount
+  S-->>U: dispense cash
+else balance < amount
+  S-->>U: show error
+end
+opt receipt requested
+  S-->>U: printReceipt()
+end
+</script></figure>
+  <div class="explain"><p>The <code>alt</code> has two operands separated by a dashed line: exactly one runs. The <code>opt</code> below it runs only when the user asked for a receipt. The texts in square brackets are <strong>guards</strong>: Boolean conditions, written in plain language or pseudo-code, that must be true for that operand to run. Guards should be mutually exclusive in an <code>alt</code> so the reader never has to guess. Your slides show the same ideas with <code>opt [hasPrerequisite]</code> and <code>alt [condition1] / [condition2] / [else]</code>.</p></div>
+
+  <h4>8.2 <code>loop</code> and <code>break</code></h4>
+  <figure class="diagram" data-kind="mermaid" data-title="loop and break fragments"><script type="text/plain" class="src">
+sequenceDiagram
+participant C as :Checkout
+participant Cart as :Cart
+participant P as :PriceService
+C->>Cart: getItems()
+break cart is empty
+  Cart-->>C: error "nothing to buy"
+end
+loop for each item in cart
+  C->>P: getPrice(item)
+  P-->>C: price
+end
+</script></figure>
+  <div class="explain"><p>The <code>loop</code> repeats <code>getPrice</code> for every item (your slides use <code>loop 0..numPurchases</code> in the <code>computeTotal</code> example). The <code>break</code> says: <em>if the cart is empty</em>, do the error message and abandon the rest of the interaction (the loop is skipped). Give every <code>break</code> a guard; a <code>break</code> without one is ambiguous.</p></div>
+
+  <h4>8.3 <code>par</code> and <code>critical</code></h4>
+  <figure class="diagram" data-kind="mermaid" data-title="par and critical fragments"><script type="text/plain" class="src">
+sequenceDiagram
+participant S as :OrderService
+participant M as :MailService
+participant T as :Statistics
+participant DB as :Database
+par send e-mail
+  S-)M: sendConfirmation()
+and update statistics
+  S-)T: increment()
+end
+critical update the account balance
+  S->>DB: lockAndUpdate(balance)
+option lock timed out
+  S->>S: logFailure()
+end
+</script></figure>
+  <div class="explain"><p>In the <code>par</code>, sending the e-mail and updating statistics are independent: either may happen first, or both at once. The <code>critical</code> region protects a step that must complete without interference: here the database update. Use <code>par</code> only when the order truly does not matter, and keep <code>critical</code> regions short.</p></div>
+
+  <details><summary>Deeper detail: how guards, nesting and operands really work (click to expand)</summary>
+    <ul>
+      <li><strong>Nesting.</strong> Fragments can be nested (an <code>opt</code> inside a <code>loop</code> inside an <code>alt</code>). Keep nesting to two or three levels; beyond that, split the scenario into several diagrams.</li>
+      <li><strong>Where the guard goes.</strong> The guard is written at the top of its operand, just under the pentagon (for the first operand) or right under the dashed separator (for later ones).</li>
+      <li><strong>Loop bounds.</strong> <code>loop(min,max)</code>, e.g. <code>loop(3)</code> = exactly 3 times, <code>loop(0,*)</code> = zero or more. A guard can be combined with bounds.</li>
+      <li><strong>Which lifelines?</strong> A fragment covers the lifelines it crosses. A <code>break</code> should span all lifelines of the enclosing fragment.</li>
+      <li><strong>opt = alt with an empty second operand.</strong> They are semantically equivalent in that case; <code>opt</code> is simply clearer.</li>
+    </ul>
+  </details>
+
+  <h3 id="sq-time">9. Time ordering</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> In a sequence diagram, <strong>vertical position is order, not duration</strong>: a message lower on the page happens after a message above it <em>on the same lifeline</em>.</p>
+    <p><span class="lbl">Why it matters.</span> The diagram guarantees <em>ordering</em>, but the distance between arrows says nothing about how much time passes. Order between events on <em>different</em> lifelines is guaranteed only through the messages that connect them (or through <code>strict</code>/<code>seq</code> operators), and inside a <code>par</code> there is no order at all.</p>
+    <p><span class="lbl">Notation.</span> Optional <em>duration constraints</em> or time notes (e.g. <code>{ t..t+5s }</code>) can be added when timing matters. Mermaid's <code>autonumber</code> keyword numbers the messages to make the order explicit.</p>
+  </div>
+
+  <h3 id="sq-symbols">10. Symbol cheat sheet</h3>
+  <table>
+    <tr><th>Element</th><th>Notation</th><th>Meaning</th></tr>
+    <tr><td><span class="tip" tabindex="0" data-tip="A role outside the system: person, device or external system.">Actor</span></td><td>Stick figure</td><td>External role that triggers or receives messages</td></tr>
+    <tr><td>Participant</td><td>Rectangle <code>obj : Class</code></td><td>Object, component or system taking part</td></tr>
+    <tr><td><span class="tip" tabindex="0" data-tip="The dashed vertical line under a participant: its existence over time.">Lifeline</span></td><td>Vertical dashed line</td><td>Existence of the participant over time</td></tr>
+    <tr><td><span class="tip" tabindex="0" data-tip="Also called execution specification: when the participant is busy.">Activation bar</span></td><td>Narrow rectangle on the lifeline</td><td>Participant is executing / waiting for a call</td></tr>
+    <tr><td>Synchronous message</td><td>Solid line, filled arrowhead</td><td>Call; sender waits</td></tr>
+    <tr><td>Asynchronous message</td><td>Solid line, open arrowhead</td><td>Signal; sender continues</td></tr>
+    <tr><td>Return message</td><td>Dashed line, open arrowhead</td><td>Reply / result</td></tr>
+    <tr><td>Create message</td><td>Dashed line, open arrowhead to the participant box (keyword «create»)</td><td>Instantiates a new participant</td></tr>
+    <tr><td>Destroy</td><td>X at the end of a lifeline</td><td>Participant ceases to exist</td></tr>
+    <tr><td>Self-message</td><td>Arrow loops back to same lifeline</td><td>Call to own operation</td></tr>
+    <tr><td>Combined fragment</td><td>Rectangle + operator pentagon + <code>[guard]</code></td><td>alt, opt, loop, break, par, critical…</td></tr>
+    <tr><td>Note</td><td>Folded-corner box with dashed connector</td><td>Free-text comment</td></tr>
+  </table>
+
+  <h3 id="sq-read">11. How to read a sequence diagram</h3>
+  <ol>
+    <li>Scan the <strong>top row</strong> to learn who takes part. Find the actor: that is who starts things.</li>
+    <li>Find the <strong>first message</strong> (top-most arrow). It is the trigger of the scenario.</li>
+    <li>Follow arrows <strong>downwards</strong>, one at a time. For each, say aloud "<em>sender</em> asks <em>receiver</em> to <em>operation</em>".</li>
+    <li>Use the <strong>activation bars</strong> to see who is waiting for whom, and the dashed arrows to see what comes back.</li>
+    <li>When you meet a <strong>fragment</strong>, read the guard first, then decide which operand applies.</li>
+    <li>Finish with the last message: it is the observable outcome.</li>
+  </ol>
+
+  <h3 id="sq-create">12. How to create a sequence diagram: step by step</h3>
+  <ol>
+    <li><strong>Pick one scenario</strong> (one use case flow, e.g. "successful withdrawal"). One diagram, one story.</li>
+    <li><strong>Identify the participants</strong>: the actor, then the classes/components that must collaborate. Order them left to right roughly in the order they first appear.</li>
+    <li><strong>Write the happy path first</strong> as numbered messages, using the real operation names from your class diagram.</li>
+    <li><strong>Decide synchronous or asynchronous</strong> for each message, and add return messages where the value matters.</li>
+    <li><strong>Add activation bars</strong> to show nesting of calls.</li>
+    <li><strong>Add creation/destruction</strong> if objects are born or die during the scenario.</li>
+    <li><strong>Add variations</strong> with <code>alt</code>/<code>opt</code>/<code>loop</code>/<code>break</code>/<code>par</code> and guards.</li>
+    <li><strong>Check consistency</strong>: does every message correspond to an operation on the receiver's class? If not, add the operation or rethink the design. Your slides ask exactly this question: <em>"Is it correct with respect to the class diagram?"</em></li>
+  </ol>
+  <div class="box ex"><p><span class="tag">Example</span>From your slides' class diagram: <code>CourseSection</code> has <code>requestToRegister()</code> and <code>addToRegistrationList()</code>; <code>Student</code> has <code>addToSchedule()</code>. In the sequence diagram, <code>:Registration</code> sends <code>addToSchedule</code> to <code>:Student</code> and <code>addToRegistrationList</code> back to <code>:CourseSection</code>. Each arrow must land on an existing operation; and <code>Registration</code> is linked to both classes in the class diagram, so it may legitimately send those messages.</p></div>
+
+  <h3 id="sq-mistakes">13. Common mistakes and best practices</h3>
+  <div class="cols">
+    <div class="box warn"><p><span class="tag">Avoid</span></p><ul>
+      <li>Cramming a whole system into one diagram.</li>
+      <li>Messages with names that are not operations ("process stuff").</li>
+      <li>Arrows pointing the wrong way (the arrow goes from caller to callee).</li>
+      <li>Forgetting return arrows where a value is used later.</li>
+      <li><code>alt</code> branches with overlapping or missing guards.</li>
+      <li>Treating vertical distance as elapsed time.</li>
+      <li>Mixing abstraction levels (a button click next to a SQL statement).</li>
+      <li>Drawing every getter/setter call.</li>
+    </ul></div>
+    <div class="box why"><p><span class="tag">Do</span></p><ul>
+      <li>Model one scenario per diagram; name the diagram after it.</li>
+      <li>Keep 3 to 7 participants; split if more.</li>
+      <li>Use the operation names from the class diagram.</li>
+      <li>Show activation bars only where they add clarity.</li>
+      <li>Write guards as clear Boolean conditions.</li>
+      <li>Use <code>ref</code>/separate diagrams for repeated sub-flows.</li>
+      <li>Keep the happy path visually straightest, with exceptions in fragments.</li>
+      <li>Number messages if the discussion will refer to them.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ===================== SEQUENCE DIAGRAMS ===================== -->
+<section class="panel" id="sequence-diagram" data-diagram="sequence" data-section="diagram" hidden>
+  <h2>Sequence Diagram: Worked Diagrams</h2>
+  <p class="lead">Three examples, getting steadily harder. For each: look at the diagram, read the participant list, then follow the numbered walkthrough.</p>
+
+  <h3>Example 1: User Login <span class="pill level-1">Very simple</span></h3>
+  <figure class="diagram" data-kind="mermaid" data-title="User login sequence"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor User
+participant UI as :LoginPage
+participant Auth as :AuthService
+participant DB as :UserDatabase
+User->>UI: enter credentials, click Login
+activate UI
+UI->>Auth: login(username, password)
+activate Auth
+Auth->>DB: findUser(username)
+activate DB
+DB-->>Auth: userRecord
+deactivate DB
+alt password hash matches
+  Auth-->>UI: loginSuccess(token)
+  UI-->>User: show dashboard
+else no match
+  Auth-->>UI: loginFailed(reason)
+  UI-->>User: show error message
+end
+deactivate Auth
+deactivate UI
+</script></figure>
+  <div class="explain">
+    <h5>Participants</h5>
+    <ul>
+      <li><strong>User (actor):</strong> the person logging in; starts the scenario.</li>
+      <li><strong>:LoginPage:</strong> the user interface; collects input and shows results.</li>
+      <li><strong>:AuthService:</strong> business logic that checks the credentials.</li>
+      <li><strong>:UserDatabase:</strong> stores user records (with password <em>hashes</em>, never plain passwords).</li>
+    </ul>
+    <h5>Messages, step by step</h5>
+    <ol>
+      <li>The user submits credentials to the page.</li>
+      <li>The page calls <code>login(username, password)</code> on the service (synchronous: the page waits).</li>
+      <li>The service asks the database for the user record.</li>
+      <li>The record is returned (dashed arrow).</li>
+      <li>The <code>alt</code> fragment compares the password hash. <em>If it matches</em>, a token goes back and the dashboard is shown (messages 5 to 6). <em>Otherwise</em>, a failure reason goes back and an error is shown (messages 7 to 8).</li>
+    </ol>
+    <h5>Execution flow &amp; notation highlights</h5>
+    <p>Calls nest: the page is active during the whole login, the service during its check, the database only briefly. The <code>alt</code> with guards is the only branching; exactly one operand runs. Note that every call has a matching dashed return.</p>
+  </div>
+
+  <h3>Example 2: Online Shopping Checkout <span class="pill level-2">Intermediate</span></h3>
+  <figure class="diagram" data-kind="mermaid" data-title="Online shopping checkout sequence"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor Customer
+participant Web as :CheckoutPage
+participant Order as :OrderService
+participant Inv as :InventoryService
+participant Pay as :PaymentService
+participant Mail as :EmailService
+Customer->>Web: clickCheckout()
+activate Web
+Web->>Order: placeOrder(cartId)
+activate Order
+Order->>Inv: reserveItems(items)
+activate Inv
+Inv-->>Order: reservationResult
+deactivate Inv
+alt items available
+  Order->>Pay: charge(amount, paymentMethod)
+  Pay-->>Order: paymentResult
+  alt payment approved
+    Order->>Order: markOrderPaid()
+    Order-)Mail: sendConfirmation(orderId)
+    Order-->>Web: orderConfirmed(orderId)
+    Web-->>Customer: show confirmation page
+  else payment declined
+    Order->>Inv: releaseItems(items)
+    Order-->>Web: paymentFailed
+    Web-->>Customer: show payment error
+  end
+else out of stock
+  Order-->>Web: outOfStock(items)
+  Web-->>Customer: show out-of-stock message
+end
+deactivate Order
+deactivate Web
+</script></figure>
+  <div class="explain">
+    <h5>Participants</h5>
+    <ul>
+      <li><strong>Customer</strong> (actor); <strong>:CheckoutPage</strong> (UI).</li>
+      <li><strong>:OrderService</strong>: the coordinator; it owns the workflow.</li>
+      <li><strong>:InventoryService</strong>: reserves and releases stock.</li>
+      <li><strong>:PaymentService</strong>: charges the customer.</li>
+      <li><strong>:EmailService</strong>: sends the confirmation e-mail.</li>
+    </ul>
+    <h5>Messages, step by step</h5>
+    <ol>
+      <li>Customer clicks checkout; the page asks <code>OrderService</code> to place the order.</li>
+      <li>The service <em>reserves</em> the items (so nobody else buys them while paying) and gets the result.</li>
+      <li>Outer <code>alt</code>: if items are available, it charges the payment; otherwise it returns <code>outOfStock</code>.</li>
+      <li>Inner <code>alt</code>: if payment is approved, the order is marked paid (a <strong>self-message</strong>), a confirmation e-mail is sent, and the page shows success.</li>
+      <li>If payment is declined, the reserved stock is released (compensating action) and an error is shown.</li>
+    </ol>
+    <h5>Notation highlights</h5>
+    <ul>
+      <li><strong>Nested</strong> <code>alt</code> fragments: a decision inside a decision.</li>
+      <li><strong>Self-message</strong> <code>markOrderPaid()</code>.</li>
+      <li><strong>Asynchronous</strong> message (open arrowhead) to <code>EmailService</code>: the order does not wait for the e-mail to be delivered, so there is no return arrow.</li>
+      <li>Note the design insight the diagram gives: releasing stock on a failed payment is easy to forget in code but obvious here.</li>
+    </ul>
+  </div>
+
+  <h3>Example 3: ATM Cash Withdrawal <span class="pill level-3">Advanced</span></h3>
+  <figure class="diagram" data-kind="mermaid" data-title="ATM cash withdrawal sequence"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor Customer
+participant ATM as :ATM
+participant Bank as :BankServer
+participant Acct as :Account
+participant Cash as :CashDispenser
+Customer->>ATM: insertCard()
+activate ATM
+loop PIN invalid and attempts < 3
+  ATM-->>Customer: requestPIN()
+  Customer->>ATM: enterPIN(pin)
+  ATM->>Bank: verifyPIN(cardNo, pin)
+  Bank-->>ATM: pinResult
+  break 3rd invalid PIN
+    ATM->>ATM: retainCard()
+    ATM-->>Customer: card retained, contact your bank
+  end
+end
+Customer->>ATM: withdraw(amount)
+ATM->>Bank: authorizeWithdrawal(cardNo, amount)
+Bank->>Acct: debit(amount)
+alt sufficient funds
+  Acct-->>Bank: debitOK(newBalance)
+  Bank-->>ATM: approved
+  ATM->>Cash: dispense(amount)
+  Cash-->>ATM: cashDispensed
+  ATM-->>Customer: take your cash
+  ATM-->>Customer: ejectCard()
+else insufficient funds
+  Acct-->>Bank: insufficientFunds
+  Bank-->>ATM: declined
+  ATM-->>Customer: show "insufficient funds"
+  ATM-->>Customer: ejectCard()
+end
+deactivate ATM
+</script></figure>
+  <div class="explain">
+    <h5>Participants</h5>
+    <ul>
+      <li><strong>Customer</strong> (actor); <strong>:ATM</strong>: the machine's control software.</li>
+      <li><strong>:BankServer</strong>: remote host that verifies PINs and authorises transactions.</li>
+      <li><strong>:Account</strong>: the customer's account object (owns the balance).</li>
+      <li><strong>:CashDispenser</strong>: the hardware that counts out notes.</li>
+    </ul>
+    <h5>Messages, step by step</h5>
+    <ol>
+      <li>Card inserted; the ATM enters a <code>loop</code> that repeats <em>while the PIN is invalid and fewer than 3 attempts were made</em>.</li>
+      <li>Each pass: ask for the PIN, send it to the bank, get the verdict.</li>
+      <li>The <code>break</code> fragment fires on the 3rd invalid PIN: the ATM retains the card (self-message), tells the customer, and <strong>abandons the rest of the scenario</strong>. No withdrawal happens.</li>
+      <li>If the PIN was accepted, the customer requests an amount; the ATM asks the bank to authorise; the bank asks the account to <code>debit</code>.</li>
+      <li><code>alt</code>: with sufficient funds the debit succeeds, the bank approves, the ATM dispenses cash and ejects the card; otherwise the withdrawal is declined and the card is still ejected.</li>
+    </ol>
+    <h5>Execution flow &amp; notation highlights</h5>
+    <ul>
+      <li><strong><code>loop</code> + <code>break</code> together</strong> model "retry up to N times, then give up".</li>
+      <li>Chained calls (<em>ATM → Bank → Account</em>) show delegation across three levels.</li>
+      <li>The ATM lifeline stays active from card insertion to the end: it controls the whole session.</li>
+      <li>Both branches of the <code>alt</code> end with <code>ejectCard()</code>; the diagram makes it easy to check that no path leaves the card inside.</li>
+    </ul>
+  </div>
+  <details><summary>Try it yourself</summary>
+    <p>Using the <em>Copy source</em> button, paste the ATM diagram's source into the <a href="https://mermaid.live" target="_blank" rel="noopener">Mermaid Live Editor</a> and add an <code>opt [receipt requested]</code> fragment after <code>cashDispensed</code>. Which participant should print the receipt? Does that class need a new operation?</p>
+  </details>
+</section>
+
+<!-- ===================== SEQUENCE REAL WORLD ===================== -->
+<section class="panel" id="sequence-example" data-diagram="sequence" data-section="example" hidden>
+  <h2>Sequence Diagram: Real-World Examples</h2>
+  <p class="lead">In industry, sequence diagrams are rarely about one class calling another; they usually describe a <em>protocol</em> between systems: browser and server, shop and payment provider, ATM and bank network. Five realistic scenarios follow, each with a workflow and a diagram.</p>
+  <div class="box why"><p><span class="tag">How teams use them</span>In design reviews, to agree on the exact order of calls before building; in API documentation, to show integrators the happy path and the error paths; and in incident analysis, to locate the step where a real request deviated from the design.</p></div>
+
+  <h3>1. Authentication and login (token based)</h3>
+  <p><strong>Scenario.</strong> A single-page web app signs a user in against an authentication server and then calls a protected API. Access tokens expire quickly (here 15 minutes), so the app must use a long-lived refresh token to obtain a new one without asking for the password again.</p>
+  <p><strong>Workflow.</strong> Login → receive tokens → call the API with the access token → if rejected as expired, refresh → retry; if the refresh token is also invalid, send the user back to the login page.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Token-based authentication with refresh"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor User
+participant App as :WebApp
+participant Auth as :AuthServer
+participant API as :ResourceAPI
+User->>App: submit e-mail and password
+App->>Auth: POST /login (over HTTPS)
+Auth->>Auth: verifyPasswordHash()
+Auth-->>App: 200 accessToken (15 min) + refreshToken
+App->>API: GET /profile (Bearer accessToken)
+alt accessToken valid
+  API-->>App: 200 profile data
+else accessToken expired
+  API-->>App: 401 token expired
+  App->>Auth: POST /token/refresh (refreshToken)
+  alt refreshToken valid
+    Auth-->>App: 200 new accessToken
+    App->>API: GET /profile (new token)
+    API-->>App: 200 profile data
+  else refreshToken invalid
+    Auth-->>App: 401 invalid session
+    App-->>User: redirect to login page
+  end
+end
+</script></figure>
+  <div class="explain"><p>The self-message at step 3 shows the server doing private work (hash comparison). Nested <code>alt</code>s document two failure levels separately, which is exactly what front-end and back-end developers must agree on: <em>which status code means "refresh" and which means "log in again"</em>.</p></div>
+
+  <h3>2. E-commerce order processing (with asynchronous events)</h3>
+  <p><strong>Scenario.</strong> After a customer pays, the order service must not make the customer wait for warehouse and e-mail work. It publishes an "OrderPaid" event to a message broker; shipping and notification services react independently.</p>
+  <p><strong>Workflow.</strong> Reserve stock → authorise payment → reply to the customer → publish event → (in parallel) create shipment and send e-mail.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Order processing with event broker"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor Client
+participant Order as :OrderService
+participant Inv as :InventoryService
+participant Pay as :PaymentService
+participant Broker as :MessageBroker
+participant Ship as :ShippingService
+participant Notify as :NotificationService
+Client->>Order: POST /orders
+Order->>Inv: reserve(items)
+Inv-->>Order: reserved
+Order->>Pay: authorize(amount)
+Pay-->>Order: authorized
+Order-->>Client: 201 Created (orderId, status PAID)
+Order-)Broker: publish OrderPaid(orderId)
+par fulfilment
+  Broker-)Ship: OrderPaid
+  Ship->>Ship: createShipment()
+and customer notification
+  Broker-)Notify: OrderPaid
+  Notify->>Notify: sendEmail()
+end
+</script></figure>
+  <div class="explain"><p>Open-headed arrows are asynchronous: no one waits. The <code>par</code> fragment states clearly that shipping and notification are independent and may run in any order. This is the diagram you would show to explain why a slow e-mail server cannot delay the checkout response.</p></div>
+
+  <h3>3. Payment gateway integration (hosted payment page and webhook)</h3>
+  <p><strong>Scenario.</strong> A shop redirects the customer to a payment gateway's hosted page, so card numbers never touch the shop's servers. The shop learns the final result through a signed <em>webhook</em> call from the gateway, not from the browser redirect (which a user could fake).</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Payment gateway with hosted page and webhook"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor Customer
+participant Shop as :ShopServer
+participant GW as :PaymentGateway
+participant Bank as :CardIssuer
+Customer->>Shop: pay now
+Shop->>GW: createPaymentSession(amount, currency, returnUrl)
+GW-->>Shop: sessionId, redirectUrl
+Shop-->>Customer: redirect to hosted payment page
+Customer->>GW: enter card details
+GW->>Bank: authorize(card, amount)
+alt approved
+  Bank-->>GW: approved
+  GW-->>Customer: redirect to success page
+  GW-)Shop: webhook payment.succeeded (signed)
+  Shop->>Shop: verifySignature(), markOrderPaid()
+  Shop-->>GW: 200 OK
+else declined
+  Bank-->>GW: declined
+  GW-->>Customer: show error, allow retry
+  GW-)Shop: webhook payment.failed (signed)
+end
+</script></figure>
+  <div class="explain"><p>Key lessons the diagram makes visible: (a) the card details go to the <em>gateway</em>, not the shop; (b) the webhook is asynchronous and independent of the customer's browser; (c) the shop must verify the signature and acknowledge with 200 so the gateway does not retry forever.</p></div>
+
+  <h3>4. ATM transactions across a card network</h3>
+  <p><strong>Scenario.</strong> Where the earlier ATM example looked inside one bank, this one looks at the <em>network</em>: the ATM talks to a switch, which routes the request to the card issuer. The design must cope with timeouts without giving cash for a failed transaction, or taking money without giving cash.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="ATM withdrawal through a payment network"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor Customer
+participant ATM as :ATM
+participant Switch as :NetworkSwitch
+participant Issuer as :IssuerBank
+participant Disp as :Dispenser
+Customer->>ATM: withdraw(100)
+ATM->>Switch: authRequest(encryptedPIN, amount)
+Switch->>Issuer: authRequest
+alt issuer responds within timeout
+  Issuer-->>Switch: approved
+  Switch-->>ATM: approved
+  critical dispense cash and record it atomically
+    ATM->>Disp: dispense(100)
+    Disp-->>ATM: ok
+  option dispenser fault
+    ATM->>Switch: reversal(transactionId)
+    ATM-->>Customer: out of service
+  end
+  ATM-->>Customer: take your cash
+else timeout
+  Switch-->>ATM: timeout
+  ATM->>Switch: reversal(transactionId)
+  ATM-->>Customer: service unavailable
+end
+</script></figure>
+  <div class="explain"><p>The <code>critical</code> region expresses that dispensing and journalling must not be interleaved with other work; its second operand sends a <em>reversal</em> if the hardware fails. The timeout branch also ends with a reversal, so the issuer cannot be left with a debit and no cash given: a typical financial-system correctness rule found by drawing the diagram.</p></div>
+
+  <h3>5. REST API request / response</h3>
+  <p><strong>Scenario.</strong> A mobile client requests a product from an API gateway, which validates the token and delegates to a service. The service tries a cache first and falls back to the database, returning <code>404</code> when the product does not exist.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="REST request with cache and error paths"><script type="text/plain" class="src">
+sequenceDiagram
+autonumber
+actor Client
+participant GW as :ApiGateway
+participant Svc as :ProductService
+participant Cache as :Cache
+participant DB as :Database
+Client->>GW: GET /api/products/42 (Bearer token)
+GW->>GW: validateToken(), checkRateLimit()
+alt invalid token
+  GW-->>Client: 401 Unauthorized
+else token accepted
+  GW->>Svc: GET /products/42
+  Svc->>Cache: get("product:42")
+  alt cache hit
+    Cache-->>Svc: product JSON
+    Svc-->>GW: 200 product
+  else cache miss
+    Svc->>DB: SELECT product WHERE id = 42
+    alt row found
+      DB-->>Svc: row
+      Svc->>Cache: set("product:42", ttl 60s)
+      Svc-->>GW: 200 product
+    else no row
+      DB-->>Svc: empty
+      Svc-->>GW: 404 Not Found
+    end
+  end
+  GW-->>Client: forward status and JSON
+end
+</script></figure>
+  <div class="explain"><p>Each status code appears on the arrow that produces it, so API consumers can see all outcomes: 401, 200 and 404. Three levels of nested <code>alt</code> are near the readability limit; if more cases appeared (for example 429 or 500), the right move would be to split error handling into a second diagram.</p></div>
+
+  <div class="box note"><p><span class="tag">Take-away</span>Across all five scenarios you used the same small vocabulary: synchronous and asynchronous messages, returns, self-messages, <code>alt</code>, <code>par</code>, <code>critical</code>. Mastering those few symbols is enough to document most real systems.</p></div>
+</section>
+<!-- ===================== CLASS THEORY ===================== -->
+<section class="panel" id="class-theory" data-diagram="class" data-section="theory" hidden>
+  <h2>Class Diagram: Theory</h2>
+  <p class="lead">A class diagram is the blueprint of an object-oriented system: it shows the <em>kinds of things</em> in the system, what each one knows and does, and how they are connected.</p>
+  <nav class="toc" aria-label="Contents"><strong>In this lesson</strong>
+    <ol>
+      <li><a href="#cl-what">What, why, and OOP</a></li>
+      <li><a href="#cl-class">Class structure</a></li>
+      <li><a href="#cl-members">Attributes, operations, visibility</a></li>
+      <li><a href="#cl-special">Abstract, interface, enum, static</a></li>
+      <li><a href="#cl-rel">Relationships overview</a></li>
+      <li><a href="#cl-assoc">Association (and directed)</a></li>
+      <li><a href="#cl-mult">Multiplicity, roles, navigability</a></li>
+      <li><a href="#cl-aggcomp">Aggregation vs composition</a></li>
+      <li><a href="#cl-gen">Generalisation, realisation, dependency</a></li>
+      <li><a href="#cl-extras">Constraints and stereotypes</a></li>
+      <li><a href="#cl-read">How to read one</a></li>
+      <li><a href="#cl-create">How to create one</a></li>
+      <li><a href="#cl-mistakes">Mistakes and best practices</a></li>
+    </ol>
+  </nav>
+
+  <h3 id="cl-what">1. What is a class diagram, and why use it?</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A <strong>class diagram</strong> is a UML <em>structure</em> diagram that shows <strong>classes</strong> (with their attributes and operations) and the <strong>relationships</strong> between them. It describes the system's <em>static</em> structure: what exists, not what happens when.</p></div>
+  <div class="box why"><p><span class="tag">Why it matters</span>It is the most common UML diagram because it maps directly onto code: almost every class box becomes a class in Java, C#, C++ or Python. Developers use it to design before coding, to communicate the domain model with non-programmers, to generate code skeletons, and to understand an existing code base.</p></div>
+  <h4>Class diagrams and object-oriented programming</h4>
+  <p>Object-oriented programming organises software as <strong>objects</strong> (things with data and behaviour) created from <strong>classes</strong> (templates for objects). A class diagram expresses the main OO ideas visually:</p>
+  <ul>
+    <li><strong>Encapsulation</strong>: attributes are usually private (<code>-</code>); the public operations (<code>+</code>) are the way in.</li>
+    <li><strong>Inheritance</strong>: a subclass specialises a superclass (generalisation arrow).</li>
+    <li><strong>Polymorphism</strong>: different classes realise the same interface or override the same operation.</li>
+    <li><strong>Collaboration</strong>: objects hold references to or call each other (associations, dependencies).</li>
+  </ul>
+  <div class="box note"><p><span class="tag">Analogy</span>A class is a cookie-cutter; objects are the cookies. The class diagram draws the cutters and says how the cutters relate. (Diagrams of the actual cookies at a given moment are <em>object diagrams</em>, a different UML diagram.)</p></div>
+
+  <h3 id="cl-class">2. Class structure and compartments</h3>
+  <p>A class is a rectangle divided into up to <strong>three compartments</strong>: <strong>name</strong>, <strong>attributes</strong>, <strong>operations</strong>. Your slides show the progression: a name-only box, then adding operations, attributes, both, and finally with visibility and types.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Class with three compartments"><script type="text/plain" class="src">
+classDiagram
+class BankAccount {
+  -accountNumber: String
+  -balance: double
+  #owner: String
+  +BankAccount(owner: String)
+  +deposit(amount: double): void
+  +withdraw(amount: double): boolean
+  +getBalance(): double
+  ~auditLog(): void
+}
+</script></figure>
+  <div class="explain"><ul>
+    <li><strong>Top compartment: class name.</strong> A noun, singular, capitalised (<code>BankAccount</code>). Always required. <span class="lbl">Why:</span> the name is the concept the team will talk about. Abstract classes are written in <em>italics</em> (or with an <code>{abstract}</code> keyword).</li>
+    <li><strong>Middle: attributes.</strong> The data each object holds.</li>
+    <li><strong>Bottom: operations.</strong> What each object can do. The constructor <code>BankAccount(owner)</code> is shown like any operation.</li>
+    <li>Either lower compartment may be omitted when it is not relevant to the discussion. Omitting is <em>not</em> the same as "empty".</li>
+  </ul></div>
+
+  <h3 id="cl-members">3. Attributes, operations and visibility</h3>
+  <div class="concept">
+    <h4>Attribute notation</h4>
+    <p><span class="lbl">Syntax.</span> <code>visibility name : type [multiplicity] = defaultValue</code>, for example <code>-balance: double = 0</code> or <code>-phones: String [0..3]</code>. Only the name is mandatory; types are usually included.</p>
+    <p><span class="lbl">Why it matters.</span> Attributes define the state an object can remember. Types make the diagram precise enough to generate code.</p>
+  </div>
+  <div class="concept">
+    <h4>Operation (method) notation</h4>
+    <p><span class="lbl">Syntax</span> (the same as in your slides): <code>visibility operationName(parameterName: parameterType, …): returnType</code>, e.g. <code>+withdraw(amount: double): boolean</code> or <code>+resize(w: int, h: int)</code> (return type omitted when none).</p>
+    <p><span class="lbl">Why it matters.</span> Operations are the class's <em>public contract</em>; they are exactly what sequence-diagram messages call.</p>
+    <p class="pdf-ref"><b>From your slides:</b> the <code>Rectangle</code> class evolves from name-only to <code>- height:</code> / <code>- width:</code> and <code>+ getArea(): int</code> / <code>+ resize(int,int)</code>. Note that UML properly writes parameters as <code>name: type</code>, so <code>+resize(w: int, h: int)</code> is the complete form.</p>
+  </div>
+  <h4>Visibility modifiers</h4>
+  <table>
+    <tr><th>Symbol</th><th>Name</th><th>Who can use the member</th><th>Typical use</th></tr>
+    <tr><td><code>+</code></td><td>public</td><td>Any class</td><td>Operations that form the class's interface</td></tr>
+    <tr><td><code>-</code></td><td>private</td><td>Only the class itself</td><td>Attributes (encapsulation), helper methods</td></tr>
+    <tr><td><code>#</code></td><td>protected</td><td>The class and its subclasses</td><td>Members meant for extension</td></tr>
+    <tr><td><code>~</code></td><td>package</td><td>Classes in the same package</td><td>Internal collaboration inside a module</td></tr>
+  </table>
+  <div class="box why"><p><span class="tag">Why it matters</span>Visibility decides how freely the rest of the system can depend on a member. The less public, the easier the class is to change safely. Rule of thumb: <strong>attributes private, only essential operations public</strong>.</p></div>
+
+  <h3 id="cl-special">4. Abstract classes, interfaces, enumerations, static members</h3>
+  <figure class="diagram" data-kind="mermaid" data-title="Abstract class, interface, enumeration, static"><script type="text/plain" class="src">
+classDiagram
+class Shape {
+  <<abstract>>
+  #name: String
+  +area()* double
+  +describe(): String
+}
+class Drawable {
+  <<interface>>
+  +draw(): void
+}
+class Color {
+  <<enumeration>>
+  RED
+  GREEN
+  BLUE
+}
+class Circle {
+  -radius: double
+  -count: int$
+  +area(): double
+  +draw(): void
+  +getCount()$ int
+}
+Shape <|-- Circle
+Drawable <|.. Circle
+Circle ..> Color : uses
+</script></figure>
+  <div class="explain">
+    <ul>
+      <li><strong>Abstract class</strong> (<code>Shape</code>, stereotype «abstract», name in italics): a class that cannot be instantiated and may contain <em>abstract operations</em> (name in italics, here marked <code>*</code>) with no body. <span class="lbl">Why:</span> it captures what subclasses share (<code>name</code>, <code>describe()</code>) while forcing each to supply its own <code>area()</code>.</li>
+      <li><strong>Interface</strong> (<code>Drawable</code>, «interface»): a pure contract of operations with no attributes or implementation. A class that implements it must provide all operations. <span class="lbl">Why:</span> unrelated classes can play the same role. Your slides' <code>ATM</code> and <code>Employee</code> both play "Cashier". A class can implement many interfaces but extend (usually) one class.</li>
+      <li><strong>Enumeration</strong> (<code>Color</code>, «enumeration»): a fixed set of named values listed in the second compartment. <span class="lbl">Why:</span> it replaces "magic" strings and numbers with a closed vocabulary (e.g. <code>OrderStatus</code>).</li>
+      <li><strong>Static members</strong> belong to the class itself rather than to each object. UML <u>underlines</u> them; Mermaid marks them with <code>$</code> (shown underlined or italic depending on version). Example: the object counter <code>count</code> and <code>getCount()</code>.</li>
+    </ul>
+    <p>The three arrows used here (hollow triangle with solid line, hollow triangle with dashed line, dashed open arrow) are explained in section 9.</p>
+  </div>
+  <div class="box note"><p><span class="tag">Notation</span>Interfaces have two UML notations: the box with «interface» (used above) and the <strong>lollipop</strong> (small circle on a stick) which your slides show for <code>Cashier</code>. They mean the same; the box form lists the operations, the lollipop saves space.</p></div>
+
+  <h3 id="cl-rel">5. Relationships at a glance</h3>
+  <figure class="diagram" data-kind="mermaid" data-title="The six main class relationships"><script type="text/plain" class="src">
+classDiagram
+direction LR
+Customer "1" --> "0..*" Order : association (directed)
+Library "1" o-- "0..*" Book : aggregation
+House "1" *-- "1..*" Room : composition
+Vehicle <|-- Car : generalization
+Printable <|.. Report : realization
+Report ..> Logger : dependency
+</script></figure>
+  <table>
+    <tr><th>Relationship</th><th>Line</th><th>Reads as</th><th>Strength</th></tr>
+    <tr><td>Dependency</td><td>dashed, open arrow</td><td>"uses" (temporarily)</td><td>weakest</td></tr>
+    <tr><td>Association</td><td>solid line (arrow if directed)</td><td>"knows about / has a link to"</td><td>medium</td></tr>
+    <tr><td>Aggregation</td><td>solid, hollow diamond at the whole</td><td>"has a" (shared parts)</td><td>medium+</td></tr>
+    <tr><td>Composition</td><td>solid, filled diamond at the whole</td><td>"is made of" (owned parts)</td><td>strong</td></tr>
+    <tr><td>Generalisation</td><td>solid, hollow triangle at the parent</td><td>"is a"</td><td>strong</td></tr>
+    <tr><td>Realisation</td><td>dashed, hollow triangle at the interface</td><td>"implements"</td><td>strong</td></tr>
+  </table>
+
+  <h3 id="cl-assoc">6. Association and directed association</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> An <strong>association</strong> is a structural relationship saying that objects of one class are <em>linked to</em> objects of another so they can collaborate. Your slides: "used to show how instances (objects) of two classes are related / collaborate with each other". In code it typically becomes an attribute (a field holding a reference) or a collection.</p>
+    <p><span class="lbl">Notation.</span> A solid line between the classes, optionally with a <strong>name</strong> in the middle (e.g. <code>worksFor</code>), a small black triangle showing the reading direction (<code>allocatedTo ▶</code>), and multiplicity and role names at the ends.</p>
+    <p><span class="lbl">Directed association (navigability).</span> An arrowhead at one end says <em>the source knows the target, but not vice versa</em>. Without any arrow, navigability is simply not specified (it is commonly read as "both ways", as your slides say: "by default bi-directional").</p>
+    <p><span class="lbl">Why it matters.</span> A directed association is cheaper to maintain: only one class needs a reference, and the other class does not depend on its partner at all.</p>
+    <p><span class="lbl">Example.</span> <code>Day 1 → * Note</code>: a <code>Day</code> object holds references to its notes, but a <code>Note</code> has no reference back to its <code>Day</code>.</p>
+    <p><span class="lbl">Reflexive associations.</span> An association may connect a class to itself, e.g. a <code>Course</code> can have many prerequisite <code>Course</code>s. Role names (<em>prerequisite</em>, <em>successor</em>) are then essential to tell the two ends apart.</p>
+  </div>
+  <figure class="diagram" data-kind="mermaid" data-title="Association, directed association, reflexive association"><script type="text/plain" class="src">
+classDiagram
+direction LR
+Employee "*" -- "1" Company : worksFor
+Day "1" --> "*" Note
+Course "*" --> "*" Course : prerequisite
+</script></figure>
+  <div class="explain"><ul>
+    <li><code>Employee * — 1 Company</code>: many employees work for one company. Plain line: no direction stated.</li>
+    <li><code>Day 1 → * Note</code>: directed; one day refers to many notes.</li>
+    <li><code>Course * → * Course</code> labelled <em>prerequisite</em>: the reflexive association from your slides.</li>
+  </ul></div>
+  <div class="box note"><p><span class="tag">Precision note</span>Mermaid draws association labels and multiplicities but has <strong>no separate role-name position</strong> and cannot draw "non-navigable" crosses, qualified associations or association classes. Where this lesson needs role names it writes them in the association label. In full UML the role name sits right next to the class it describes (like <em>supervisor</em> in your slides).</p></div>
+
+  <h3 id="cl-mult">7. Multiplicity, roles, navigability</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> <strong>Multiplicity</strong> (cardinality) tells <em>how many objects</em> of the class at that end can be linked to <em>one</em> object at the other end.</p>
+    <p><span class="lbl">Notation.</span> A number or range written next to the class it describes: <code>1</code> exactly one, <code>0..1</code> optional, <code>*</code> (or <code>0..*</code>) zero or more, <code>1..*</code> at least one, <code>2..5</code> a range, <code>0,3..8</code> a list of ranges (your slides' <code>Person 0,3..8 — * BoardOfDirectors</code>).</p>
+    <p><span class="lbl">How to read it.</span> Read <em>from one class, look at the number at the far end</em>. In <code>Employee * — 1 Company</code>: one <em>employee</em> works for <strong>1</strong> company; one <em>company</em> has <strong>*</strong> employees.</p>
+    <p><span class="lbl">Why it matters.</span> Multiplicity is a business rule in miniature: <code>1..*</code> says "an order must contain at least one item", <code>0..1</code> says "an employee may or may not have an office". It becomes validation logic and database constraints.</p>
+    <p><span class="lbl">Role names.</span> A <strong>role</strong> names the part an object plays in the association (e.g. <em>supervisor</em>, <em>boardMember</em>); in code it is often the attribute name.</p>
+  </div>
+  <figure class="diagram" data-kind="mermaid" data-title="Multiplicity examples"><script type="text/plain" class="src">
+classDiagram
+direction LR
+Company "1" --> "0..*" Employee : employs
+Office "0..1" -- "*" Employee : allocatedTo
+Manager "1..*" -- "*" AdministrativeAssistant : supervisor
+Person "0,3..8" -- "*" BoardOfDirectors : boardMember
+</script></figure>
+  <div class="explain"><ul>
+    <li><code>Company 1 → 0..* Employee</code>: a company employs any number of employees; an employee belongs to exactly one company.</li>
+    <li><code>Office 0..1 — * Employee</code>: an employee has at most one office; an office holds many employees.</li>
+    <li><code>Manager 1..* — * AdministrativeAssistant</code>: every assistant has at least one manager (supervisor); managers may have any number of assistants.</li>
+    <li>Examples adapted from your slides.</li>
+  </ul></div>
+
+  <h3 id="cl-aggcomp">8. Aggregation vs composition (and plain association)</h3>
+  <p>All three express that classes are <em>connected</em>. Aggregation and composition add the idea <strong>part-whole</strong>. This is the most commonly confused topic in class diagrams, so take it slowly.</p>
+  <table>
+    <tr><th></th><th>Association</th><th>Aggregation</th><th>Composition</th></tr>
+    <tr><th>Symbol</th><td>plain line</td><td>hollow ◇ at the whole</td><td>filled ◆ at the whole</td></tr>
+    <tr><th>Meaning</th><td>objects know each other</td><td>whole <em>has</em> parts; parts may be shared</td><td>whole <em>owns</em> parts exclusively</td></tr>
+    <tr><th>Can a part belong to several wholes?</th><td>n/a</td><td>Yes</td><td><strong>No</strong> (at most one composite at a time)</td></tr>
+    <tr><th>Part outlives the whole?</th><td>Yes</td><td>Yes (part may still exist)</td><td>No: destroying the whole destroys the parts</td></tr>
+    <tr><th>Whole's multiplicity</th><td>any</td><td>any</td><td>at most <code>1</code> (<code>1</code> or <code>0..1</code>)</td></tr>
+    <tr><th>Example</th><td>Teacher – Student</td><td>Library ◇ Book; Company ◇ Address</td><td>Building ◆ Room; Order ◆ OrderItem</td></tr>
+  </table>
+  <figure class="diagram" data-kind="mermaid" data-title="Aggregation and composition"><script type="text/plain" class="src">
+classDiagram
+direction LR
+class Order
+class Address
+class Building
+class Room
+Order "*" o-- "1" Address : ships to
+Building "1" *-- "*" Room : contains
+</script></figure>
+  <div class="explain"><p><strong>Order ◇— Address:</strong> two orders can share the same address object; deleting one order does not delete the address. <strong>Building ◆— Room:</strong> a room belongs to exactly one building and disappears with it.</p></div>
+  <p class="pdf-ref"><b>From your slides, in code.</b> <em>Aggregation</em>: <code>Order</code> has a field <code>Address addr</code> that is <em>passed in</em> through the constructor, so two orders can receive the same <code>Address</code> object. <em>Composition</em>: <code>Building</code>'s constructor does <code>livingRoom = new Room()</code> itself and offers no getter that leaks the room, so no other building can share it. The slides' test "how can we tell if not shared?": the part is created by the whole, and the whole does not hand out references to it.</p>
+  <div class="box note"><p><span class="tag">Precision note</span>In the UML specification, aggregation has <em>no precise semantics beyond "part-whole"</em>: it is little more than documentation (your slides call it shorthand for an <code>isPartOf</code> association). Composition has real rules: a part belongs to at most one composite and the composite is responsible for creating and destroying it. Many authors therefore advise using composition when the lifecycle rule truly holds and otherwise a plain association (Larman: "don't bother to use aggregation"). The creators' own note: a diamond may only appear on <strong>one</strong> end, and part-whole chains must never form a cycle.</p></div>
+  <details><summary>Quick decision guide</summary>
+    <ol>
+      <li>Do the objects merely <em>use</em> or <em>know</em> each other? &rarr; <strong>association</strong> (or dependency if only temporary).</li>
+      <li>Is it a genuine whole-and-part, and can a part be shared or outlive the whole? &rarr; <strong>aggregation</strong> (or just association).</li>
+      <li>Does the part make no sense without the whole, and is it never shared? (rooms in a building, lines in an invoice) &rarr; <strong>composition</strong>.</li>
+    </ol>
+  </details>
+
+  <h3 id="cl-gen">9. Generalisation, realisation, dependency</h3>
+  <div class="concept">
+    <h4>Generalisation (inheritance)</h4>
+    <p><span class="lbl">Definition.</span> A relationship between a general class (<em>superclass</em>) and a more specific one (<em>subclass</em>) that inherits its attributes and operations and may add or override them. It reads "<em>is a</em>": a Car <em>is a</em> Vehicle.</p>
+    <p><span class="lbl">Notation.</span> A solid line with a <strong>hollow triangle</strong> pointing at the superclass. Several subclasses may share one triangle; a label on it (the <em>discriminator</em>) names the specialisation criterion (e.g. <code>habitat</code> splits <code>Animal</code> into <code>AquaticAnimal</code> and <code>LandAnimal</code>; <code>typeOfFood</code> into <code>Carnivore</code> and <code>Herbivore</code>, as in your slides).</p>
+    <p><span class="lbl">Why it matters.</span> It removes duplication and enables polymorphism. Use it only when the "is a" sentence is true <em>and</em> the subclass can honour everything the parent promises.</p>
+  </div>
+  <div class="concept">
+    <h4>Realisation (implementing an interface)</h4>
+    <p><span class="lbl">Definition.</span> A class <em>realises</em> an interface when it provides all the operations the interface promises.</p>
+    <p><span class="lbl">Notation.</span> A <strong>dashed</strong> line with a hollow triangle pointing at the interface. (Compare: generalisation is solid.)</p>
+    <p><span class="lbl">Example.</span> <code>ATM ┄▷ Cashier</code> and <code>Employee ┄▷ Cashier</code> from your slides.</p>
+  </div>
+  <div class="concept">
+    <h4>Dependency</h4>
+    <p><span class="lbl">Definition.</span> A <em>dependency</em> says one class <em>uses</em> another, typically as a method parameter, local variable or a short-lived collaboration, so a change to the used class may force a change in the user.</p>
+    <p><span class="lbl">Notation.</span> A <strong>dashed</strong> line with an <strong>open arrow</strong> pointing at the class depended on; an optional stereotype such as «use» or «create».</p>
+    <p><span class="lbl">Why it matters.</span> It is the weakest relationship. Draw it when the coupling is important to understand, but not for every call.</p>
+    <p><span class="lbl">Dependency vs association.</span> An association is a lasting structural link (a field); a dependency is transient (a parameter or local).</p>
+  </div>
+  <figure class="diagram" data-kind="mermaid" data-title="Generalisation with discriminators and realisation"><script type="text/plain" class="src">
+classDiagram
+direction BT
+class Animal
+class AquaticAnimal
+class LandAnimal
+Animal <|-- AquaticAnimal : habitat
+Animal <|-- LandAnimal : habitat
+class Cashier {
+  <<interface>>
+  +withdraw()
+  +deposit()
+}
+class Employee
+class ATM
+Cashier <|.. Employee
+Cashier <|.. ATM
+</script></figure>
+  <div class="explain"><p>Top: <code>Animal</code> specialised by <em>habitat</em>. Bottom: <code>Employee</code> and <code>ATM</code> have nothing in common conceptually, yet both realise <code>Cashier</code>; clients can use "a cashier" without caring whether it is a person or a machine. Mermaid draws one triangle per subclass; UML allows them to be merged into one shared triangle.</p></div>
+
+  <h3 id="cl-extras">10. Constraints and stereotypes</h3>
+  <ul>
+    <li><strong>Stereotype</strong>: a keyword in guillemets «…» that refines the meaning of an element: «interface», «abstract», «enumeration», «create», «use». Stereotypes extend UML without changing it.</li>
+    <li><strong>Constraint</strong>: a rule that must always hold, written in curly braces near the element: <code>{balance &gt;= 0}</code>, <code>{ordered}</code>, <code>{unique}</code>, <code>{readOnly}</code>. It may be free text or OCL (Object Constraint Language).</li>
+    <li><strong>Notes</strong> (folded-corner boxes) attach explanations. In Mermaid: <code>note for ClassName "text"</code>.</li>
+  </ul>
+  <div class="box ex"><p><span class="tag">Example</span><code>-balance: double {balance &gt;= 0}</code> on an <code>Account</code>; or the constraint <code>{ordered}</code> on the <code>OrderItem</code> end of an association to say items keep their sequence.</p></div>
+
+  <h3 id="cl-read">11. How to read a class diagram</h3>
+  <ol>
+    <li>Look at the <strong>class names</strong> first: they are the vocabulary of the domain.</li>
+    <li>Find the <strong>inheritance hierarchies</strong> (triangles): "is a" structure.</li>
+    <li>Follow each <strong>relationship line</strong> and turn it into a sentence using the label and multiplicity: "<em>One Order contains one or more OrderItems.</em>"</li>
+    <li>Check <strong>diamonds</strong> for ownership and <strong>arrows</strong> for direction of knowledge.</li>
+    <li>Only then read <strong>attributes and operations</strong>, noticing visibility.</li>
+    <li>Ask: what business rules do the multiplicities encode?</li>
+  </ol>
+
+  <h3 id="cl-create">12. How to create a class diagram: step by step</h3>
+  <ol>
+    <li><strong>Collect the nouns</strong> from the requirements: candidate classes. Discard duplicates, attributes in disguise and things outside the system.</li>
+    <li><strong>Name each class</strong> with a singular noun from the domain.</li>
+    <li><strong>Add attributes</strong>: what must each object remember? Make them private; add types.</li>
+    <li><strong>Add operations</strong>: what must each object do? (Verbs from the requirements; sequence diagrams help discover them.)</li>
+    <li><strong>Connect the classes</strong> with associations; add multiplicity at both ends, then role names/labels.</li>
+    <li><strong>Refine</strong>: part-whole → aggregation/composition; common features → generalisation; shared roles → interfaces; fixed value sets → enumerations.</li>
+    <li><strong>Review</strong> with stakeholders by reading each relationship aloud as a sentence; then check against use cases and sequence diagrams.</li>
+  </ol>
+
+  <h3 id="cl-mistakes">13. Common mistakes and best practices</h3>
+  <div class="cols">
+    <div class="box warn"><p><span class="tag">Avoid</span></p><ul>
+      <li>Using inheritance for code reuse when "is a" is false (a <code>Stack</code> is not an <code>ArrayList</code>).</li>
+      <li>Diamonds on both ends, or aggregation cycles.</li>
+      <li>Missing multiplicities (they are business rules!).</li>
+      <li>Putting foreign-key attributes (<code>customerId</code>) in classes instead of drawing the association.</li>
+      <li>Public attributes.</li>
+      <li>Composition where the part is actually shared.</li>
+      <li>Giant "god classes" with dozens of operations.</li>
+      <li>Drawing every getter/setter or every dependency.</li>
+    </ul></div>
+    <div class="box why"><p><span class="tag">Do</span></p><ul>
+      <li>Model the <em>domain</em>, not the database tables.</li>
+      <li>Show only the detail needed for the audience.</li>
+      <li>Prefer composition/association over inheritance when unsure.</li>
+      <li>Name associations with verbs, classes with nouns.</li>
+      <li>Keep each diagram to one idea; 5 to 15 classes.</li>
+      <li>Keep diagrams consistent with sequence diagrams and code.</li>
+      <li>Use interfaces to decouple clients from implementations.</li>
+      <li>Add multiplicity everywhere an association appears.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ===================== CLASS DIAGRAMS ===================== -->
+<section class="panel" id="class-diagram" data-diagram="class" data-section="diagram" hidden>
+  <h2>Class Diagram: Worked Diagrams</h2>
+  <p class="lead">Three class diagrams of growing size. After each one the classes, members, relationships, multiplicities and visibility are explained, along with <em>why</em> those relationships were chosen.</p>
+
+  <h3>Example 1: Student and Course <span class="pill level-1">Very simple</span></h3>
+  <figure class="diagram" data-kind="mermaid" data-title="Student and Course class diagram"><script type="text/plain" class="src">
+classDiagram
+direction LR
+class Student {
+  -studentId: String
+  -name: String
+  -email: String
+  +enroll(course: Course): boolean
+  +drop(course: Course): void
+}
+class Course {
+  -code: String
+  -title: String
+  -credits: int
+  +isFull(): boolean
+  +getRoster(): List
+}
+Student "0..*" -- "0..*" Course : enrolls in
+</script></figure>
+  <div class="explain">
+    <h5>Classes</h5>
+    <ul><li><strong>Student</strong>: a person registered at the university. <strong>Course</strong>: a unit of teaching.</li></ul>
+    <h5>Attributes and methods</h5>
+    <ul>
+      <li><code>Student</code> remembers an id, name and e-mail; it can <code>enroll</code> in (returns <code>boolean</code>: success or not) and <code>drop</code> a course.</li>
+      <li><code>Course</code> remembers code, title and credits; it can report whether it <code>isFull()</code> and list its roster.</li>
+    </ul>
+    <h5>Visibility</h5>
+    <p>All attributes are <code>-</code> private: other classes must go through the public <code>+</code> operations. That keeps the rules (e.g. "a full course refuses enrolment") in one place.</p>
+    <h5>Relationship and multiplicity</h5>
+    <p>One association, <em>enrolls in</em>, with <code>0..*</code> at both ends: a student may take any number of courses (including none), and a course may have any number of students. It is a plain association because neither is part of the other.</p>
+    <h5>Why this relationship?</h5>
+    <p>A many-to-many association is the honest model. Be aware that real systems often need data <em>about the link itself</em> (the grade, the date); that is the cue to introduce an <code>Enrollment</code> class between them, as the next diagram does with <code>Loan</code>.</p>
+  </div>
+
+  <h3>Example 2: Library Management System <span class="pill level-2">Intermediate</span></h3>
+  <figure class="diagram" data-kind="mermaid" data-title="Library management system class diagram"><script type="text/plain" class="src">
+classDiagram
+class Person {
+  <<abstract>>
+  #name: String
+  #email: String
+  +getName(): String
+}
+class Member {
+  -memberId: String
+  +borrow(copy: BookCopy): Loan
+  +returnCopy(copy: BookCopy): void
+}
+class Librarian {
+  -employeeId: String
+  +registerMember(name: String): Member
+}
+class Library {
+  -name: String
+  +addBook(book: Book): void
+  +findBook(title: String): Book
+}
+class Book {
+  -isbn: String
+  -title: String
+  -author: String
+  +getTitle(): String
+}
+class BookCopy {
+  -barcode: String
+  -status: CopyStatus
+  +isAvailable(): boolean
+}
+class Loan {
+  -loanDate: Date
+  -dueDate: Date
+  +isOverdue(): boolean
+  +calculateFine(): double
+}
+class CopyStatus {
+  <<enumeration>>
+  AVAILABLE
+  ON_LOAN
+  RESERVED
+  LOST
+}
+Person <|-- Member
+Person <|-- Librarian
+Library "1" o-- "0..*" Book : catalogue
+Library "1" o-- "0..*" Member : registered
+Book "1" *-- "1..*" BookCopy : copies
+Member "1" -- "0..*" Loan : borrows
+Loan "0..*" --> "1" BookCopy : of
+BookCopy --> CopyStatus
+Librarian ..> Loan : processes
+</script></figure>
+  <div class="explain">
+    <h5>Classes</h5>
+    <ul>
+      <li><strong>Person</strong> (abstract): shared data (name, e-mail) for people. Never instantiated directly.</li>
+      <li><strong>Member</strong> and <strong>Librarian</strong>: concrete kinds of Person with different responsibilities.</li>
+      <li><strong>Library</strong>: the system's entry point holding the catalogue and the members.</li>
+      <li><strong>Book</strong>: the title (an ISBN); <strong>BookCopy</strong>: a physical copy on the shelf (a barcode). Splitting these avoids repeating title data per copy.</li>
+      <li><strong>Loan</strong>: the record that a member borrowed a copy: it carries dates and the fine rule. It is the "link class" that a plain many-to-many Member–BookCopy association would have lacked.</li>
+      <li><strong>CopyStatus</strong>: enumeration of the possible states of a copy.</li>
+    </ul>
+    <h5>Attributes, methods, visibility</h5>
+    <ul>
+      <li><code>#name</code>, <code>#email</code> are <strong>protected</strong> so subclasses can use them; everything else is private.</li>
+      <li><code>borrow()</code> returns the new <code>Loan</code>; <code>calculateFine()</code> keeps the fine rule next to the dates it needs.</li>
+    </ul>
+    <h5>Relationships and why</h5>
+    <ul>
+      <li><strong>Generalisation</strong> <code>Person ◁ Member, Librarian</code>: a member <em>is a</em> person; the shared data is written once.</li>
+      <li><strong>Aggregation</strong> <code>Library ◇ Book</code> and <code>Library ◇ Member</code> (<code>1</code> library, <code>0..*</code> each): the library "has" books and members, but a book or member record can be moved to another library, so they are shareable parts.</li>
+      <li><strong>Composition</strong> <code>Book ◆ BookCopy</code> (<code>1</code> to <code>1..*</code>): a copy is meaningless without its book, is never shared between books, and a book must have at least one copy.</li>
+      <li><strong>Association</strong> <code>Member 1 — 0..* Loan</code>: a member has any number of loans; each loan belongs to exactly one member. <code>Loan 0..* → 1 BookCopy</code>: each loan concerns exactly one copy; the arrow says loans know their copy, but copies do not hold a list of loans.</li>
+      <li><strong>Association to an enumeration</strong> <code>BookCopy → CopyStatus</code>: the copy holds a status value.</li>
+      <li><strong>Dependency</strong> <code>Librarian ┄&gt; Loan</code>: the librarian uses loans only while processing them; there is no lasting link.</li>
+    </ul>
+    <h5>Multiplicity summary</h5>
+    <p><code>1..*</code> (book → copies) enforces "no book without a physical copy"; <code>0..*</code> allows a member with no loans yet.</p>
+  </div>
+
+  <h3>Example 3: E-commerce System <span class="pill level-3">Advanced</span></h3>
+  <figure class="diagram" data-kind="mermaid" data-title="E-commerce system class diagram"><script type="text/plain" class="src">
+classDiagram
+class Customer {
+  -customerId: String
+  -name: String
+  -email: String
+  +register(): void
+  +login(password: String): boolean
+}
+class Address {
+  -street: String
+  -city: String
+  -postalCode: String
+  -country: String
+}
+class ShoppingCart {
+  +addItem(p: Product, qty: int): void
+  +removeItem(p: Product): void
+  +getTotal(): double
+}
+class CartItem {
+  -quantity: int
+}
+class Product {
+  -sku: String
+  -name: String
+  -price: double
+  -stock: int
+  +isAvailable(): boolean
+}
+class Category {
+  -name: String
+}
+class Order {
+  -orderId: String
+  -placedAt: Date
+  -status: OrderStatus
+  +calculateTotal(): double
+  +cancel(): void
+}
+class OrderItem {
+  -quantity: int
+  -unitPrice: double
+  +getSubtotal(): double
+}
+class OrderStatus {
+  <<enumeration>>
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+class Payment {
+  <<abstract>>
+  #amount: double
+  #paidAt: Date
+  +authorize()* boolean
+}
+class CreditCardPayment {
+  -cardLast4: String
+  +authorize(): boolean
+}
+class BankTransferPayment {
+  -iban: String
+  +authorize(): boolean
+}
+class Shipment {
+  -trackingNumber: String
+  +updateStatus(s: String): void
+}
+Customer "1" *-- "0..*" Address : saved addresses
+Customer "1" *-- "1" ShoppingCart : owns
+ShoppingCart "1" *-- "0..*" CartItem : contains
+CartItem "*" --> "1" Product : refers to
+Product "*" -- "1..*" Category : belongs to
+Customer "1" --> "0..*" Order : places
+Order "1" *-- "1..*" OrderItem : lines
+OrderItem "*" --> "1" Product : snapshot of
+Order --> OrderStatus
+Order "*" --> "1" Address : ships to
+Order "1" --> "0..*" Payment : paid by
+Payment <|-- CreditCardPayment
+Payment <|-- BankTransferPayment
+Order "1" --> "0..1" Shipment : delivered by
+</script></figure>
+  <div class="explain">
+    <h5>Classes, grouped</h5>
+    <ul>
+      <li><strong>People &amp; addresses:</strong> <code>Customer</code>, <code>Address</code>.</li>
+      <li><strong>Shopping:</strong> <code>ShoppingCart</code>, <code>CartItem</code>, <code>Product</code>, <code>Category</code>.</li>
+      <li><strong>Ordering:</strong> <code>Order</code>, <code>OrderItem</code>, <code>OrderStatus</code> (enumeration), <code>Shipment</code>.</li>
+      <li><strong>Payment:</strong> abstract <code>Payment</code> specialised by <code>CreditCardPayment</code> and <code>BankTransferPayment</code>.</li>
+    </ul>
+    <h5>Members and visibility</h5>
+    <ul>
+      <li>Attributes are private; <code>Payment</code>'s are protected so the two subclasses can use them.</li>
+      <li><code>authorize()</code> is <strong>abstract</strong> in <code>Payment</code> (italic/marked <code>*</code>) and <strong>overridden</strong> in each subclass: polymorphism, so <code>Order</code> never needs to know which kind of payment it has.</li>
+      <li><code>OrderItem.unitPrice</code> copies the price at purchase time; later price changes in <code>Product</code> must not rewrite history.</li>
+    </ul>
+    <h5>Relationships and why they fit</h5>
+    <ul>
+      <li><strong>Composition</strong> <code>Customer ◆ ShoppingCart</code>, <code>ShoppingCart ◆ CartItem</code>, <code>Order ◆ OrderItem</code>, <code>Customer ◆ Address</code>: each part is owned by exactly one whole and has no life of its own (a cart item cannot exist outside a cart). <em>Caveat:</em> <code>Order → Address</code> is an association, not composition, because the same saved address is referred to by many orders.</li>
+      <li><strong>Directed associations</strong> <code>CartItem → Product</code>, <code>OrderItem → Product</code>: lines know their product; the product knows nothing about carts or orders, so the catalogue stays independent.</li>
+      <li><strong>Many-to-many</strong> <code>Product * — 1..* Category</code>: every product is in at least one category; categories hold many products.</li>
+      <li><strong>Generalisation</strong> <code>Payment ◁ CreditCardPayment, BankTransferPayment</code>: new payment kinds can be added without touching <code>Order</code>.</li>
+      <li><strong>Multiplicities as rules:</strong> <code>Order 1 — 1..* OrderItem</code> (no empty orders); <code>Order 1 → 0..1 Shipment</code> (not shipped yet = no shipment); <code>Order 1 → 0..* Payment</code> (retries or split payments).</li>
+    </ul>
+    <h5>Why this design?</h5>
+    <p>The diagram separates the <em>mutable shopping state</em> (cart) from the <em>historical record</em> (order). That is a classic modelling decision that is easy to see, and to argue about, on a class diagram.</p>
+  </div>
+</section>
+
+<!-- ===================== CLASS REAL WORLD ===================== -->
+<section class="panel" id="class-example" data-diagram="class" data-section="example" hidden>
+  <h2>Class Diagram: Real-World Examples</h2>
+  <p class="lead">Five practical domains. Each diagram is a <em>starting design</em> a team could build on; notice how the same patterns (abstract parent, composition, link class, enumeration, interface) keep recurring.</p>
+  <div class="box why"><p><span class="tag">How it helps developers</span>A class diagram turns a requirements document into a shared vocabulary. It lets you (1) check that every business rule has a home in a class, (2) spot missing classes before coding, (3) split work between teams along class boundaries, and (4) generate code and database schemas as starting points.</p></div>
+
+  <h3>1. University Management System</h3>
+  <p><strong>Scenario.</strong> A university must record departments, the courses they offer, the scheduled <em>sections</em> of each course, who teaches them, and which students enrol (with grades).</p>
+  <figure class="diagram" data-kind="mermaid" data-title="University management system"><script type="text/plain" class="src">
+classDiagram
+class Person {
+  <<abstract>>
+  #name: String
+  #email: String
+}
+class Student {
+  -studentId: String
+  +enroll(section: Section): Enrollment
+}
+class Professor {
+  -employeeId: String
+  +assignGrade(e: Enrollment, g: String): void
+}
+class Department {
+  -name: String
+}
+class Course {
+  -code: String
+  -title: String
+  -credits: int
+}
+class Section {
+  -sectionNo: int
+  -semester: String
+  -capacity: int
+  +hasSeat(): boolean
+}
+class Enrollment {
+  -grade: String
+  -enrolledOn: Date
+}
+Person <|-- Student
+Person <|-- Professor
+Department "1" o-- "1..*" Professor : employs
+Department "1" *-- "0..*" Course : offers
+Course "1" *-- "0..*" Section : scheduled as
+Section "*" --> "1" Professor : taught by
+Student "1" -- "0..*" Enrollment
+Enrollment "*" -- "1" Section
+Course "*" --> "*" Course : prerequisite
+</script></figure>
+  <div class="explain">
+    <p><strong>Design reading.</strong> <code>Enrollment</code> is a <em>link class</em>: it exists because the Student–Section relationship has its own data (the grade). <code>Course</code> vs <code>Section</code> separates "what is taught" (once) from "when and by whom" (every semester). The reflexive <code>prerequisite</code> association is the one from your slides. A professor can leave a department without the department object being destroyed, hence aggregation; courses belong to one department, hence composition.</p>
+    <p><strong>From diagram to code.</strong></p>
+    <pre class="code">abstract class Person { protected String name, email; }
+class Student extends Person {
+    private String studentId;
+    public Enrollment enroll(Section s) { /* checks s.hasSeat() ... */ }
+}
+class Course {
+    private String code, title; private int credits;
+    private List&lt;Section&gt; sections = new ArrayList&lt;&gt;();   // composition: Course creates them
+    private Set&lt;Course&gt; prerequisites = new HashSet&lt;&gt;();    // reflexive association
+}</pre>
+  </div>
+
+  <h3>2. Banking System</h3>
+  <p><strong>Scenario.</strong> A bank manages customers, their accounts of different kinds, cards, and an immutable history of transactions.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Banking system"><script type="text/plain" class="src">
+classDiagram
+class Bank {
+  -name: String
+}
+class Branch {
+  -branchCode: String
+  -address: String
+}
+class Customer {
+  -customerId: String
+  -name: String
+}
+class Account {
+  <<abstract>>
+  #accountNumber: String
+  #balance: double
+  +deposit(amount: double): void
+  +withdraw(amount: double): boolean
+}
+class SavingsAccount {
+  -interestRate: double
+  +addInterest(): void
+}
+class CheckingAccount {
+  -overdraftLimit: double
+}
+class InterestBearing {
+  <<interface>>
+  +addInterest(): void
+}
+class Transaction {
+  <<abstract>>
+  -id: String
+  -timestamp: Date
+  -amount: double
+}
+class Deposit
+class Withdrawal
+class Transfer {
+  -toAccount: String
+}
+class Card {
+  -cardNumber: String
+  -expiry: Date
+  +verifyPIN(pin: String): boolean
+}
+Bank "1" o-- "1..*" Branch
+Branch "1" -- "0..*" Account : managed at
+Customer "1" -- "1..*" Account : owns
+Customer "1" -- "0..*" Card : holds
+Card "*" --> "1" Account : draws on
+Account <|-- SavingsAccount
+Account <|-- CheckingAccount
+InterestBearing <|.. SavingsAccount
+Account "1" *-- "0..*" Transaction : history
+Transaction <|-- Deposit
+Transaction <|-- Withdrawal
+Transaction <|-- Transfer
+</script></figure>
+  <div class="explain">
+    <p><strong>Design reading.</strong> <code>Account</code> is abstract: every real account is a savings or checking account. Only savings accounts earn interest, so that ability is an <em>interface</em> (<code>InterestBearing</code>), not a method forced on all accounts. <code>Transaction</code> is composed by its <code>Account</code> (a history entry cannot exist without it). <code>Customer 1 — 1..* Account</code> states the business rule "a customer has at least one account"; a regulator-proof model should also decide whether accounts can be joint (change <code>1</code> to <code>1..*</code>).</p>
+    <p><strong>Why developers care.</strong> The abstract <code>withdraw()</code> in <code>Account</code> is where overdraft rules are overridden per subclass: the diagram shows exactly which class owns which rule.</p>
+  </div>
+
+  <h3>3. Hospital Management System</h3>
+  <p><strong>Scenario.</strong> A hospital tracks patients, doctors and nurses, appointments, medical records, prescriptions, and the beds in its wards.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Hospital management system"><script type="text/plain" class="src">
+classDiagram
+class Person {
+  <<abstract>>
+  #name: String
+  #dateOfBirth: Date
+}
+class Patient {
+  -patientId: String
+  +bookAppointment(d: Doctor, t: Date): Appointment
+}
+class Doctor {
+  -licenseNo: String
+  -specialty: String
+  +prescribe(m: Medication): Prescription
+}
+class Nurse {
+  -shift: String
+}
+class Department {
+  -name: String
+}
+class Appointment {
+  -dateTime: Date
+  -status: String
+  +cancel(): void
+}
+class MedicalRecord {
+  -recordId: String
+  +addNote(text: String): void
+}
+class Prescription {
+  -issuedOn: Date
+  -dosage: String
+}
+class Medication {
+  -name: String
+  -form: String
+}
+class Ward {
+  -name: String
+}
+class Bed {
+  -bedNo: String
+  +isFree(): boolean
+}
+Person <|-- Patient
+Person <|-- Doctor
+Person <|-- Nurse
+Patient "1" *-- "1" MedicalRecord : chart
+Patient "1" -- "0..*" Appointment
+Doctor "1" -- "0..*" Appointment
+Doctor "*" --> "1" Department : works in
+Appointment "1" --> "0..*" Prescription : results in
+Prescription "*" --> "1..*" Medication : of
+Ward "1" *-- "1..*" Bed
+Patient "0..1" --> "0..1" Bed : admitted to
+</script></figure>
+  <div class="explain">
+    <p><strong>Design reading.</strong> <code>Appointment</code> links <code>Patient</code> and <code>Doctor</code> and carries data of its own. The patient's <code>MedicalRecord</code> is composed (<code>1</code> to <code>1</code>): it is created with the patient and is never shared. Beds are composed by wards; the optional <code>0..1 — 0..1</code> admission link shows a patient may or may not currently occupy a bed, and a bed may be empty. Privacy-sensitive classes (<code>MedicalRecord</code>) have only public <em>operations</em> so access rules can be enforced in one place.</p>
+  </div>
+
+  <h3>4. E-commerce Platform: payment strategy</h3>
+  <p><strong>Scenario.</strong> Checkout must support card, wallet and (later) other payment methods without changing the checkout code each time. This is the classic <em>Strategy</em> pattern, and a perfect use of interfaces.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="E-commerce payment strategy"><script type="text/plain" class="src">
+classDiagram
+class CheckoutService {
+  -paymentMethod: PaymentMethod
+  +checkout(order: Order): Receipt
+}
+class PaymentMethod {
+  <<interface>>
+  +pay(amount: double): boolean
+}
+class CardPayment {
+  -cardToken: String
+  +pay(amount: double): boolean
+}
+class WalletPayment {
+  -walletId: String
+  +pay(amount: double): boolean
+}
+class Order {
+  -total: double
+}
+class Receipt
+CheckoutService --> PaymentMethod : uses
+PaymentMethod <|.. CardPayment
+PaymentMethod <|.. WalletPayment
+CheckoutService ..> Order : reads
+CheckoutService ..> Receipt : creates
+</script></figure>
+  <div class="explain">
+    <p><strong>Design reading.</strong> <code>CheckoutService</code> depends on the <em>interface</em> only (association to <code>PaymentMethod</code>); concrete classes realise it. Adding <code>BankTransferPayment</code> means adding one class, with no change to <code>CheckoutService</code>. The dashed arrows to <code>Order</code> and <code>Receipt</code> are <em>dependencies</em>: the service only uses an order as a parameter and creates a receipt as a result.</p>
+    <pre class="code">interface PaymentMethod { boolean pay(double amount); }
+class CardPayment implements PaymentMethod { public boolean pay(double a) { /* call gateway */ return true; } }
+class CheckoutService {
+    private PaymentMethod paymentMethod;               // association
+    Receipt checkout(Order order) {                    // dependency on Order, Receipt
+        paymentMethod.pay(order.getTotal());
+        return new Receipt();
+    }
+}</pre>
+  </div>
+
+  <h3>5. Library Management System: loans and fines</h3>
+  <p><strong>Scenario.</strong> Different member types are fined differently for late returns, and members can reserve books that are on loan. The fine rule must be replaceable without editing <code>Loan</code>.</p>
+  <figure class="diagram" data-kind="mermaid" data-title="Library loans, reservations and fine policies"><script type="text/plain" class="src">
+classDiagram
+class Member {
+  -memberId: String
+  -type: MemberType
+}
+class MemberType {
+  <<enumeration>>
+  STUDENT
+  STAFF
+  GUEST
+}
+class Loan {
+  -dueDate: Date
+  -returnedOn: Date
+  +fine(): double
+}
+class Reservation {
+  -reservedOn: Date
+  -status: String
+}
+class BookCopy {
+  -barcode: String
+}
+class Book {
+  -isbn: String
+  -title: String
+}
+class FinePolicy {
+  <<interface>>
+  +compute(daysLate: int): double
+}
+class StandardFinePolicy
+class StudentFinePolicy
+Member --> MemberType
+Member "1" -- "0..*" Loan
+Member "1" -- "0..*" Reservation
+Loan "*" --> "1" BookCopy
+Reservation "*" --> "1" Book
+Book "1" *-- "1..*" BookCopy
+Loan ..> FinePolicy : asks
+FinePolicy <|.. StandardFinePolicy
+FinePolicy <|.. StudentFinePolicy
+</script></figure>
+  <div class="explain">
+    <p><strong>Design reading.</strong> A <code>Reservation</code> is for a <em>Book</em> (any copy will do), a <code>Loan</code> is for a specific <em>BookCopy</em>: the diagram makes that real-world distinction explicit. <code>Loan</code> only <em>depends</em> on <code>FinePolicy</code> (it asks for a computed value), so student and standard rules can change independently. <code>MemberType</code> is an enumeration because the set of types is fixed and small; if types needed behaviour of their own, they would become subclasses or a class instead.</p>
+  </div>
+  <div class="box note"><p><span class="tag">Take-away</span>In all five diagrams, the right <em>kind</em> of relationship carried the design: composition for ownership, interfaces for replaceable behaviour, link classes for data about relationships, enumerations for closed sets. Choosing these deliberately is what separates a useful class diagram from a box-and-line drawing.</p></div>
+</section>
+<!-- ===================== PACKAGE THEORY ===================== -->
+<section class="panel" id="package-theory" data-diagram="package" data-section="theory" hidden>
+  <h2>Package Diagram: Theory</h2>
+  <p class="lead">Once a system has dozens or hundreds of classes, a class diagram is unreadable. A package diagram zooms <em>out</em>: it shows the folders of the design and who depends on whom.</p>
+  <nav class="toc" aria-label="Contents"><strong>In this lesson</strong>
+    <ol>
+      <li><a href="#pk-what">What, why, and architecture</a></li>
+      <li><a href="#pk-package">What is a package? Notation</a></li>
+      <li><a href="#pk-nested">Nested packages</a></li>
+      <li><a href="#pk-visibility">Package visibility</a></li>
+      <li><a href="#pk-dep">Dependencies</a></li>
+      <li><a href="#pk-import">Import, access, merge</a></li>
+      <li><a href="#pk-interfaces">Interfaces and subsystems</a></li>
+      <li><a href="#pk-layers">Layered architecture</a></li>
+      <li><a href="#pk-large">Organising large applications</a></li>
+      <li><a href="#pk-read">How to read one</a></li>
+      <li><a href="#pk-create">How to create one</a></li>
+      <li><a href="#pk-mistakes">Mistakes and best practices</a></li>
+    </ol>
+  </nav>
+
+  <h3 id="pk-what">1. What is a package diagram, and why use it?</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A <strong>package diagram</strong> is a UML <em>structure</em> diagram that shows <strong>packages</strong> (groupings of model elements such as classes, interfaces and other packages) and the <strong>dependencies</strong> between them.</p></div>
+  <div class="box why"><p><span class="tag">Why it matters</span>Packages give a large system a <em>map</em>. They let you reason about the architecture ("the UI must not talk to the database"), divide work among teams, limit the impact of a change, and see circular dependencies that make a system hard to maintain.</p></div>
+  <p><strong>Role in UML architecture.</strong> Package diagrams sit at the "big picture" end of the structural diagrams: above class diagrams (each package can be expanded into one) and next to component and deployment diagrams (which show runtime and physical structure). A package diagram is a <em>compile-time</em> grouping mechanism: it describes how the <em>design</em> is organised, not how it is deployed.</p>
+  <div class="box note"><p><span class="tag">Analogy</span>A package diagram is a map of a country showing the regions and the roads between them; a class diagram is the street plan of one town.</p></div>
+
+  <h3 id="pk-package">2. What is a package? Notation and symbols</h3>
+  <div class="box def"><p><span class="tag">Definition</span>A <strong>package</strong> is a namespace that groups related elements. Every element belongs to exactly one package, and the package gives names inside it a scope, so <code>shop::Order</code> and <code>archive::Order</code> are different things. Your slides: "Packages logically group other elements (packages, classes, etc.)".</p></div>
+  <p>A package is drawn as a <strong>folder</strong>: a large rectangle with a small tab at the top-left. Where the name goes depends on what is shown inside:</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-notation" data-title="Package notation"></figure>
+  <div class="explain"><ul>
+    <li><strong>Left:</strong> contents hidden: the name is written <em>inside the body</em>.</li>
+    <li><strong>Middle:</strong> members shown: the name goes <em>in the tab</em>; members are listed inside with visibility (<code>+</code> public, <code>-</code> private).</li>
+    <li><strong>Right:</strong> a <strong>stereotype</strong> in guillemets («layer») labels the kind of package. «layer» is a widely used <em>convention</em> rather than a built-in UML keyword.</li>
+    <li>Packages can also be written as text with <code>::</code>: <code>shop::catalog::search</code>.</li>
+  </ul></div>
+
+  <h3 id="pk-nested">3. Nested packages</h3>
+  <p>A package may contain other packages, to any depth. Draw the inner packages <strong>inside</strong> the outer one; if the outer package shows contents, its name goes in the tab.</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-nested" data-title="Nested packages"></figure>
+  <div class="explain"><p><code>shop</code> contains <code>cart</code> and <code>catalog</code>; <code>catalog</code> in turn contains <code>search</code>. Nesting mirrors folders/namespaces in code (Java: <code>shop.catalog.search</code>; C#: <code>Shop.Catalog.Search</code>). <span class="lbl">Why it matters:</span> it lets one diagram show a coarse view (only top-level packages) and another show detail. Rule: a dependency on a container package also applies, in effect, to everything inside it.</p></div>
+
+  <h3 id="pk-visibility">4. Package visibility</h3>
+  <p>Every <em>member</em> of a package has a visibility, which decides whether other packages may refer to it:</p>
+  <ul>
+    <li><code>+</code> <strong>public</strong>: visible outside the package (can be imported/accessed).</li>
+    <li><code>-</code> <strong>private</strong>: visible only inside the package.</li>
+  </ul>
+  <p>(UML also has <code>#</code> protected and <code>~</code> package visibility for class members, covered in the class lesson, but for the <em>package-level</em> import rules only public/private matter.) Keeping most classes private and exposing only a small public surface makes a package a strong boundary: other packages cannot depend on what they cannot see.</p>
+
+  <h3 id="pk-dep">5. Package dependencies</h3>
+  <div class="concept">
+    <p><span class="lbl">Definition.</span> A <strong>dependency</strong> between packages says that some element in the <em>client</em> package uses (needs) something in the <em>supplier</em> package.</p>
+    <p><span class="lbl">Notation.</span> A <strong>dashed line with an open arrowhead</strong>, pointing <strong>from the client to the supplier</strong>.</p>
+    <p><span class="lbl">How to read it.</span> From your slides: "A dependency from A to B means that <strong>A is based on functionality provided by B</strong>. It also means that <strong>changing B may affect A</strong>." So read the arrow as <em>"A needs B"</em>, and a change travels <em>against</em> the arrow.</p>
+    <p><span class="lbl">Why it matters.</span> Dependencies show where a change will ripple. Fewer, one-directional dependencies mean a more maintainable system.</p>
+  </div>
+  <div class="box warn"><p><span class="tag">Watch out</span>Dependencies are <strong>not transitive in what you draw</strong> but <em>are</em> in effect: if A needs B and B needs C, a change in C can reach A. Mutual dependencies (A ⇄ B) and cycles are a design smell. Your slides' <code>AddressBookView ⇄ AddressBookControl</code> pair is a cycle: a reason to break it, for example by having the control notify the view through an interface.</p></div>
+
+  <h3 id="pk-import">6. Import, access, merge and plain dependency</h3>
+  <p>UML defines two <em>special</em> package dependencies, <strong>import</strong> and <strong>merge</strong>, and a variant of import called <strong>access</strong>. All are dashed arrows from client to supplier, distinguished by a keyword:</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-relations" data-title="Package dependency kinds"></figure>
+  <table>
+    <tr><th>Relationship</th><th>Keyword</th><th>What it means</th><th>Re-exported to others?</th><th>Typical use</th></tr>
+    <tr><td><strong>Dependency</strong></td><td>none (or «use»)</td><td>Some element of the client uses the supplier. Says nothing about names.</td><td>n/a</td><td>Everyday architecture diagrams</td></tr>
+    <tr><td><strong>Package import</strong></td><td>«import»</td><td>The public members of the supplier are added to the client's namespace, so they can be used <em>without qualification</em>.</td><td>Yes: imported names are public in the client</td><td>Building up a common vocabulary</td></tr>
+    <tr><td><strong>Package access</strong></td><td>«access»</td><td>Like import but <em>private</em>: names are usable inside the client only.</td><td>No</td><td>Using a package without exposing it</td></tr>
+    <tr><td><strong>Package merge</strong></td><td>«merge»</td><td>The contents of the two packages are <em>combined</em>: same-named elements are merged into one definition in the client.</td><td>n/a</td><td>Extending a base model (mostly meta-modelling)</td></tr>
+  </table>
+  <div class="concept">
+    <h4>Import vs access: the difference in one example</h4>
+    <p>If <code>Web</code> «import»s <code>Services</code>, then a third package <code>Admin</code> that imports <code>Web</code> can also see <code>Services</code>' public names through <code>Web</code>. If <code>Web</code> only «access»es <code>Services</code>, those names stay inside <code>Web</code> and <code>Admin</code> cannot use them. Use <em>access</em> to keep a dependency an internal detail.</p>
+    <p>Imports can also target a <em>single element</em> (<em>element import</em>), optionally with an alias.</p>
+  </div>
+  <div class="concept">
+    <h4>Merge: the least intuitive one</h4>
+    <p>Merge takes the source package's contents and combines them into the target: where both have a class with the same name, the result is one class with the features of both; other elements are simply added. It was designed to build UML itself out of reusable increments, so ordinary application diagrams rarely need it. The UML 2.5.1 specification no longer uses it internally, but it remains part of the language.</p>
+  </div>
+  <div class="box note"><p><span class="tag">Precision note</span>Sources differ on what a <em>bare</em> (unlabelled) dependency between packages means: some read it as an implicit import, whereas the UML specification itself treats it as a plain dependency whose kind is left open. To avoid ambiguity, add a keyword when the difference matters, which is exactly what the diagrams in this course do. Also, the <em>«subsystem»</em> label in your slides is, in the UML standard profile, a stereotype of <em>Component</em>; applying it to packages (as many tools do) is an informal convention for "this package is a self-contained unit".</p></div>
+
+  <h3 id="pk-interfaces">7. Package interfaces, subsystems and architectural organisation</h3>
+  <ul>
+    <li><strong>Package interface (informal).</strong> The public members of a package (the <code>+</code> classes and interfaces) are its <em>interface</em>: the only part other packages should depend on. A good package hides most classes behind a few public ones.</li>
+    <li><strong>Subsystem.</strong> A relatively independent, replaceable part of a system with a clear interface (e.g. <em>Billing</em>). In package diagrams it is drawn as a package labelled «subsystem». If you need <em>real</em> interfaces with provided/required ports, use a component diagram.</li>
+    <li><strong>Architectural organisation.</strong> Packages are the natural unit for expressing architectural rules: "Domain depends on nothing", "Infrastructure may depend on Domain, not the reverse".</li>
+  </ul>
+
+  <h3 id="pk-layers">8. Layered architecture</h3>
+  <div class="box def"><p><span class="tag">Definition</span>In a <strong>layered architecture</strong> the system is divided into horizontal layers, each depending only on the layer(s) below it. Typical layers: <em>Presentation</em> (UI) → <em>Business/Domain</em> (rules) → <em>Data access</em> (persistence).</p></div>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-layers" data-title="Layered packages"></figure>
+  <div class="explain"><p>Arrows point down: the UI uses the business layer; the business layer uses data access; <strong>no arrow points upward</strong>. <span class="lbl">Why:</span> you can replace the UI or the database without touching the business rules, test each layer in isolation, and understand the system one layer at a time. A common refinement ("dependency inversion") lets the lower layer depend on an interface that lives in the upper one, which you will see in the E-commerce example.</p></div>
+
+  <h3 id="pk-large">9. How packages organise large applications</h3>
+  <ul>
+    <li><strong>By layer</strong> (UI, service, data): easy to enforce technical rules.</li>
+    <li><strong>By feature / module</strong> (catalog, ordering, payment): teams own whole business capabilities and dependencies between features stay explicit.</li>
+    <li><strong>Hybrid:</strong> features at the top, layers inside each feature. This is how most large systems end up.</li>
+  </ul>
+  <p>Guidelines that make packages good: <em>cohesion</em> (things that change together live together), <em>low coupling</em> (few arrows between packages), <em>no cycles</em>, and <em>stable dependencies</em> (depend on things that change less than you do).</p>
+
+  <h3 id="pk-read">10. How to read a package diagram</h3>
+  <ol>
+    <li>Identify the <strong>top-level packages</strong> and any <strong>nesting</strong>.</li>
+    <li>Find packages that have <strong>no outgoing arrows</strong>: these are the foundations (e.g. domain, common).</li>
+    <li>Find packages with <strong>no incoming arrows</strong>: these are entry points (UI, API).</li>
+    <li>For every arrow, say "<em>client</em> needs <em>supplier</em>" and read the keyword (import/access/merge/none).</li>
+    <li>Look for <strong>cycles</strong> and <strong>arrows going the "wrong" way</strong> in layered diagrams.</li>
+  </ol>
+
+  <h3 id="pk-create">11. How to create a package diagram: step by step</h3>
+  <ol>
+    <li><strong>List the classes</strong> (or modules) of the system, from your class diagrams.</li>
+    <li><strong>Group by cohesion</strong>: what changes together? Name each group clearly.</li>
+    <li><strong>Draw the packages</strong>, nesting where there is natural hierarchy.</li>
+    <li><strong>Add dependencies</strong>: for each package, ask "whose classes do mine call?" and draw dashed arrows client → supplier.</li>
+    <li><strong>Choose keywords</strong> («import», «access», «merge») where the exact meaning matters.</li>
+    <li><strong>Check the rules</strong>: no cycles, layers only depend downward, nothing depends on the UI.</li>
+    <li><strong>Fix</strong> violations by moving classes or introducing interfaces; redraw.</li>
+  </ol>
+
+  <h3 id="pk-mistakes">12. Common mistakes and best practices</h3>
+  <div class="cols">
+    <div class="box warn"><p><span class="tag">Avoid</span></p><ul>
+      <li>Arrows in the wrong direction (client → supplier!).</li>
+      <li>Circular dependencies (A ⇄ B or longer cycles).</li>
+      <li>Drawing every dependency: the picture becomes a hairball.</li>
+      <li>A "utils" or "misc" package that everything depends on and that depends on everything.</li>
+      <li>Packages named after technology only (e.g. "classes") with no meaning.</li>
+      <li>Mixing granularities: a whole subsystem next to a single class.</li>
+      <li>Layers that are skipped or bypassed without explanation.</li>
+    </ul></div>
+    <div class="box why"><p><span class="tag">Do</span></p><ul>
+      <li>Give each package one clear responsibility.</li>
+      <li>Aim for high cohesion inside, low coupling between.</li>
+      <li>Keep dependencies pointing one way (toward stable code).</li>
+      <li>Hide internals: make most members private.</li>
+      <li>Show only the dependencies that matter for the discussion.</li>
+      <li>Add «import» / «access» / «use» only where it clarifies.</li>
+      <li>Keep the diagram aligned with the real folder/namespace structure.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ===================== PACKAGE DIAGRAMS ===================== -->
+<section class="panel" id="package-diagram" data-diagram="package" data-section="diagram" hidden>
+  <h2>Package Diagram: Worked Diagrams</h2>
+  <p class="lead">Three package diagrams, from a tiny application to a complete layered e-commerce architecture. They are drawn as UML-notation SVG: dashed arrows with open heads point from client to supplier. Colour only hints at the role of a package and carries no UML meaning.</p>
+
+  <h3>Example 1: Basic Application Packages <span class="pill level-1">Very simple</span></h3>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-basic" data-title="Address book application packages"></figure>
+  <div class="explain">
+    <h5>The packages</h5>
+    <ul>
+      <li><strong>view</strong>: windows and forms the user sees (<code>ContactListWindow</code>, <code>ContactForm</code>).</li>
+      <li><strong>control</strong>: reacts to user actions and coordinates the work (<code>ContactController</code>).</li>
+      <li><strong>model</strong>: the data and its rules (<code>Contact</code>, <code>AddressBook</code>).</li>
+    </ul>
+    <h5>Nesting</h5><p>None: this is a flat diagram of three packages, the right starting level.</p>
+    <h5>Dependencies and direction</h5>
+    <ul>
+      <li><code>view → control</code>: the UI calls the controller when a button is pressed.</li>
+      <li><code>control → model</code>: the controller reads and updates the data.</li>
+      <li><code>view → model</code> (the long path below): the view reads model data to display it.</li>
+    </ul>
+    <p class="pdf-ref"><b>From your slides:</b> the same three-package address-book structure, labelled «subsystem», but with an extra arrow <code>control → view</code>, which forms a <strong>cycle</strong> with <code>view → control</code>. Here that arrow is removed: the controller would notify the view through a callback interface, so the model and controller never need to know the view's concrete package.</p>
+    <h5>How the architecture helps</h5>
+    <p>The model depends on nothing, so it can be unit-tested and reused (e.g. with a command-line or web front end). Changing the look of the UI touches only <code>view</code>; per your slides, a change to a supplier affects its clients, and here nobody depends on <code>view</code>.</p>
+  </div>
+
+  <h3>Example 2: Three-Tier Architecture <span class="pill level-2">Intermediate</span></h3>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-3tier" data-title="Three-tier architecture"></figure>
+  <div class="explain">
+    <h5>The packages</h5>
+    <ul>
+      <li><strong>Presentation Layer</strong> (outer, nested): <code>web.views</code> (pages and templates) and <code>web.controllers</code> (REST endpoints).</li>
+      <li><strong>Business Layer</strong>: <code>services</code> (use-case logic such as <code>OrderService</code>) and <code>domain</code> (core types <code>Order</code>, <code>User</code>, <code>Money</code>).</li>
+      <li><strong>Data Access Layer</strong>: <code>repositories</code> (<code>OrderRepository</code>) and <code>persistence</code> (SQL mappings, DB configuration).</li>
+    </ul>
+    <h5>Nested packages</h5>
+    <p>Each layer is a package <em>containing</em> two sub-packages, so its name is in the tab and the stereotype «layer» is shown at the top right of the body. The nesting mirrors the source folders.</p>
+    <h5>Dependencies and direction</h5>
+    <ul>
+      <li><code>Presentation → Business</code> and <code>Business → Data Access</code>, both «import»: each layer sees only the public names of the layer below. Arrows go <strong>down</strong> only.</li>
+      <li>Inside the business layer, <code>services → domain</code> (services use the domain types); inside the data layer, <code>repositories → persistence</code>.</li>
+      <li>There is deliberately <strong>no</strong> arrow from Presentation to Data Access: the UI must go through the business layer.</li>
+    </ul>
+    <h5>Modularity and maintainability</h5>
+    <p>You can swap the relational database or the web framework by changing one layer. The dependency rules can be checked automatically by architecture-testing tools, and a newcomer can understand the system by reading three boxes.</p>
+  </div>
+
+  <h3>Example 3: E-commerce Application Architecture <span class="pill level-3">Advanced</span></h3>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-ecom" data-title="E-commerce application architecture"></figure>
+  <div class="explain">
+    <h5>The packages</h5>
+    <ul>
+      <li><strong>Presentation</strong> «layer»: <code>storefront</code> (customer UI) and <code>admin</code> (back office).</li>
+      <li><strong>Application</strong> «layer»: use cases organised by feature: <code>ordering</code>, <code>catalog</code>, <code>payment</code>.</li>
+      <li><strong>Domain</strong> «layer»: <code>model</code> (Order, Product, Customer) and <code>ports</code> (repository and payment <em>interfaces</em>).</li>
+      <li><strong>Infrastructure</strong> «layer»: <code>persistence</code> (SQL repositories), <code>gateway</code> (payment-provider adapter), <code>messaging</code> (e-mail, events).</li>
+      <li><strong>common</strong>: utilities, configuration and security helpers.</li>
+      <li><strong>Payment Provider</strong> «external»: a third-party system outside the application.</li>
+    </ul>
+    <h5>Nested packages</h5>
+    <p>Four layer packages each contain sub-packages. The Application layer is organised by <em>feature</em> inside the layer: a hybrid of layer and feature structure.</p>
+    <h5>Dependencies and direction</h5>
+    <ul>
+      <li><code>Presentation → Application</code> «import»; <code>Application → Domain</code> «import».</li>
+      <li><code>Infrastructure → Domain</code> «import» (<strong>pointing left, toward the domain</strong>): the infrastructure <em>implements</em> the interfaces that the domain defines in <code>ports</code>. This is <em>dependency inversion</em>: the core business code never depends on technical details.</li>
+      <li><code>Presentation → common</code> «access»: the UI uses utilities privately; they are not re-exported.</li>
+      <li><code>Infrastructure → Payment Provider</code> «use»: only the gateway adapter talks to the outside world.</li>
+      <li>Nothing depends on Presentation, and Domain depends on nothing.</li>
+    </ul>
+    <h5>Modularity and maintainability</h5>
+    <p>Changing payment provider affects only the <code>gateway</code> adapter; changing the database affects only <code>persistence</code>; the domain and use cases stay untouched and can be tested without any database or network. The diagram makes these properties checkable: look for arrows that violate them.</p>
+  </div>
+</section>
+
+<!-- ===================== PACKAGE REAL WORLD ===================== -->
+<section class="panel" id="package-example" data-diagram="package" data-section="example" hidden>
+  <h2>Package Diagram: Real-World Examples</h2>
+  <p class="lead">Five realistic architectures. Packages divide an application into <em>layers</em> (technical separation), <em>modules</em> (business capabilities), or both. As you read them, look at where the arrows point; that is the architecture.</p>
+  <div class="box why"><p><span class="tag">How developers use package diagrams on large projects</span></p><ul>
+    <li><strong>Plan the structure</strong> before creating folders and modules.</li>
+    <li><strong>Assign ownership</strong>: one team per package or module.</li>
+    <li><strong>Review changes</strong>: a pull request that adds a new arrow (a new dependency) deserves a design discussion.</li>
+    <li><strong>Enforce rules</strong>: tools such as ArchUnit, dependency-cruiser or import-linter check that the code matches the diagram.</li>
+    <li><strong>Plan refactoring and migration</strong>: e.g. splitting a monolith along package boundaries into services.</li>
+  </ul></div>
+
+  <h3>1. Banking Application</h3>
+  <p><strong>Scenario.</strong> An internet and mobile banking system: security is critical and the bank's legacy core system must be integrated.</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-bank" data-title="Banking application packages"></figure>
+  <div class="explain"><p><strong>Reading.</strong> Layers: Channels → Services → Domain. <code>security</code> is a <em>cross-cutting</em> package used by both channels and services, via «access» because those packages use it internally without re-exporting it. <code>integration</code> wraps the core-banking, card-network and SWIFT systems; services «use» it, and it «import»s the domain to translate external data into domain types. <span class="lbl">Benefit:</span> auditors can verify that no channel talks to the core system directly: there is simply no such arrow.</p></div>
+
+  <h3>2. E-commerce Platform (modular)</h3>
+  <p><strong>Scenario.</strong> Instead of horizontal layers, the platform is split into business modules (bounded contexts) that can later become separate services.</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-shop-modules" data-title="E-commerce platform modules"></figure>
+  <div class="explain"><p><strong>Reading.</strong> <code>ordering</code> is the hub: it imports <code>catalog</code> (prices), <code>payment</code>, and <code>identity</code> (who is ordering). <code>shipping</code> depends on <code>ordering</code> but not vice versa, so shipping can change without touching the order logic. Both <code>identity</code> and <code>shipping</code> «access» a small shared <code>kernel</code> (Money, Events, Ids) privately. <span class="lbl">Benefit:</span> <code>catalog</code> and <code>payment</code> have no outgoing module arrows, so they are the easiest to extract as independent services.</p></div>
+
+  <h3>3. University Management System</h3>
+  <p><strong>Scenario.</strong> Three portals (student, faculty, admin) sit on top of an academic subsystem, with people and finance as supporting packages.</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-university" data-title="University management system packages"></figure>
+  <div class="explain"><p><strong>Reading.</strong> The three portals are nested in <code>Portals</code>. <code>Academic</code> is a «subsystem» containing <code>enrollment</code>, <code>courses</code> and <code>grading</code>; it imports <code>people</code> and «use»s <code>finance</code> (tuition checks before registration). All data access goes through <code>persistence</code> at the bottom. <span class="lbl">Benefit:</span> finance rules can be changed by a different team, and the portals can be redesigned without touching academic logic.</p></div>
+
+  <h3>4. Hospital Management System</h3>
+  <p><strong>Scenario.</strong> Clinical workflows (appointments, records, pharmacy, laboratory) must interoperate with external health systems using standards such as HL7/FHIR.</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-hospital" data-title="Hospital management system packages"></figure>
+  <div class="explain"><p><strong>Reading.</strong> The patient portal and clinician app depend on the <code>Clinical</code> subsystem. Clinical «use»s <code>interop</code> for exchanging data with outside systems and imports <code>administration</code> (billing, insurance, staffing). Patient data is stored in <code>datastore</code> only through the clinical and administration packages. <span class="lbl">Benefit:</span> sensitive <code>records</code> sit inside <code>Clinical</code>; a privacy review only has to check the arrows entering that one package.</p></div>
+
+  <h3>5. Enterprise Web Application</h3>
+  <p><strong>Scenario.</strong> A typical corporate line-of-business web app integrating with CRM and ERP systems.</p>
+  <figure class="diagram" data-kind="pkg" data-spec="pkg-enterprise" data-title="Enterprise web application packages"></figure>
+  <div class="explain"><p><strong>Reading.</strong> <code>web → service → domain</code> all «import» downward; <code>repository → domain</code> points <em>up</em> to the domain because repositories implement interfaces that the domain owns. <code>integration</code> «use»s external CRM/ERP systems and is called by services. <code>common</code> is «access»ed by <code>web</code>. <span class="lbl">Benefit:</span> the domain is the stable centre. Everything that changes often (UI, database, external APIs) sits at the edges.</p></div>
+
+  <div class="box note"><p><span class="tag">Take-away</span>Whatever the domain, healthy package diagrams share three traits: arrows point toward stable, central code; there are no cycles; and the diagram is small enough to hold in your head. If a package diagram is hard to read, the architecture is probably hard to maintain.</p></div>
+</section>
+
+<!-- ===================== REFERENCES ===================== -->
+<section class="panel" id="references" hidden>
+  <h2>References &amp; Further Reading</h2>
+  <p class="lead">Sources used to verify notation and fill gaps in the course slides. Open them in a new tab.</p>
+  <h3>Course material</h3>
+  <ul>
+    <li>Lethbridge, T. C. &amp; Laganière, R. (2005). <em>Object-Oriented Software Engineering: Practical Software Development using UML and Java</em>. McGraw-Hill. (Primary source of the slides.)</li>
+    <li>Software Modeling – UML, course slides: <a href="http://www.cs.uoi.gr/~zarras/se.htm" target="_blank" rel="noopener">www.cs.uoi.gr/~zarras/se.htm</a></li>
+    <li>TraceModeler, <em>A quick introduction to UML sequence diagrams</em> (cited in the slides): <a href="http://www.tracemodeler.com/articles/a_quick_introduction_to_uml_sequence_diagrams/" target="_blank" rel="noopener">tracemodeler.com</a></li>
+  </ul>
+  <h3>Authoritative specification</h3>
+  <ul>
+    <li>Object Management Group, <em>Unified Modeling Language (UML) 2.5.1</em>: <a href="https://www.omg.org/spec/UML/2.5.1/PDF" target="_blank" rel="noopener">omg.org/spec/UML/2.5.1/PDF</a></li>
+  </ul>
+  <h3>Sequence diagrams</h3>
+  <ul>
+    <li>uml-diagrams.org, <em>UML Sequence Diagrams</em>: <a href="https://www.uml-diagrams.org/sequence-diagrams.html" target="_blank" rel="noopener">uml-diagrams.org/sequence-diagrams.html</a></li>
+    <li>uml-diagrams.org, <em>Combined Fragment</em> (alt, opt, loop, break, par, critical): <a href="https://uml-diagrams.org/sequence-diagrams-combined-fragment.html" target="_blank" rel="noopener">uml-diagrams.org/sequence-diagrams-combined-fragment.html</a></li>
+    <li>IBM Documentation, <em>Interaction operators in sequence diagrams</em>: <a href="https://ibm.com/docs/SSRTLW_9.6.0/com.ibm.xtools.sequence.doc/topics/rinteracoperate.html" target="_blank" rel="noopener">ibm.com/docs (interaction operators)</a></li>
+    <li>Microsoft Learn, <em>Describe control flow with fragments on UML sequence diagrams</em>: <a href="https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2013/dd465153(v=vs.120)" target="_blank" rel="noopener">learn.microsoft.com</a></li>
+    <li>Mermaid, <em>Sequence diagrams</em> syntax: <a href="https://mermaid.js.org/syntax/sequenceDiagram.html" target="_blank" rel="noopener">mermaid.js.org/syntax/sequenceDiagram.html</a></li>
+  </ul>
+  <h3>Class diagrams</h3>
+  <ul>
+    <li>uml-diagrams.org, <em>UML Class Diagrams</em>: <a href="https://www.uml-diagrams.org/class-diagrams-overview.html" target="_blank" rel="noopener">uml-diagrams.org/class-diagrams-overview.html</a></li>
+    <li>uml-diagrams.org, <em>UML Aggregation</em> (shared vs composite): <a href="https://www.uml-diagrams.org/aggregation.html" target="_blank" rel="noopener">uml-diagrams.org/aggregation.html</a></li>
+    <li>Martin Fowler, <em>Aggregation and Composition</em>: <a href="https://martinfowler.com/bliki/AggregationAndComposition.html" target="_blank" rel="noopener">martinfowler.com/bliki/AggregationAndComposition.html</a></li>
+    <li>Larman, C., <em>Applying UML and Patterns</em>, ch. 16 "UML Class Diagrams: Composition over Aggregation": <a href="https://www.informit.com/articles/article.aspx?p=1398623&amp;seqNum=14" target="_blank" rel="noopener">informit.com</a></li>
+    <li>Mermaid, <em>Class diagrams</em> syntax: <a href="https://mermaid.js.org/syntax/classDiagram.html" target="_blank" rel="noopener">mermaid.js.org/syntax/classDiagram.html</a></li>
+  </ul>
+  <h3>Package diagrams</h3>
+  <ul>
+    <li>uml-diagrams.org, <em>UML Package Diagrams</em>: <a href="https://www.uml-diagrams.org/package-diagrams.html" target="_blank" rel="noopener">uml-diagrams.org/package-diagrams.html</a></li>
+    <li>Wikipedia, <em>Package diagram</em>: <a href="https://en.wikipedia.org/wiki/Package_diagram" target="_blank" rel="noopener">en.wikipedia.org/wiki/Package_diagram</a></li>
+    <li>Visual Paradigm, <em>Package diagram notation</em> (import, access, merge): <a href="https://www.visual-paradigm.com/VPGallery/diagrams/Package.html" target="_blank" rel="noopener">visual-paradigm.com/VPGallery/diagrams/Package.html</a></li>
+    <li>University of Edinburgh, SEOC Lecture Note 08, <em>Package Diagrams</em>: <a href="https://www.inf.ed.ac.uk/teaching/courses/seoc/2006_2007/notes/LectureNote08_PackageDiagrams.pdf" target="_blank" rel="noopener">inf.ed.ac.uk (PDF)</a></li>
+  </ul>
+  <h3>Books for further study</h3>
+  <ul>
+    <li>Fowler, M., <em>UML Distilled: A Brief Guide to the Standard Object Modeling Language</em>, 3rd ed., Addison-Wesley.</li>
+    <li>Larman, C., <em>Applying UML and Patterns</em>, 3rd ed., Prentice Hall.</li>
+  </ul>
+  <div class="box note"><p><span class="tag">Tools</span>Practise with the <a href="https://mermaid.live" target="_blank" rel="noopener">Mermaid Live Editor</a> (sequence and class diagrams) and free tools such as PlantUML or diagrams.net for all UML diagrams.</p></div>
+</section>
+
+  <div class="lesson-footer" aria-label="Lesson navigation">
+    <button type="button" class="prev" id="prevBtn"><small>← Previous</small></button>
+    <button type="button" class="complete" id="completeBtn" aria-pressed="false" hidden>Mark lesson as complete</button>
+    <button type="button" class="next" id="nextBtn"><small>Next →</small></button>
+  </div>
+</div>
+</main>
+</div>
+
+<button type="button" id="toTop" aria-label="Back to top">↑</button>
+<footer class="site-footer">UML Diagram Masterclass · Built with HTML, CSS and vanilla JavaScript · Diagrams: Mermaid and custom SVG</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>window.mermaid||document.write('<script src="assets/mermaid.min.js"><\/script>')</script>
+<script src="diagrams.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
